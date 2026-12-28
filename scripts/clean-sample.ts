@@ -42,6 +42,11 @@ const EMAIL = /[\w.+-]{1,64}(?:@|%40)[\w-]{1,63}(?:\.[\w-]{1,63}){1,8}/g;
 const INCIDENT_ID = /(incident[ _]id\W{1,3})[\d-]+/gi;
 const CALLER_LOCATION =
   /((?:Country|Data center): |your IP address is in \()[^<)\n]{1,60}/g;
+// AWS WAF puts an encrypted token in the page, and the ID of the site's set-up in
+// the address of its script.
+const AWS_WAF_TOKEN = /("(?:key|iv|context)":\s{0,5}")[^"]{1,5000}/g;
+const AWS_WAF_SCRIPT =
+  /https:\/\/[^/"\s]{1,100}\.token\.awswaf\.com\/[^"\s]{1,200}\//g;
 const HEX_ID = /\b[0-9a-f]{16,}(?:-[a-z]{3})?\b/gi;
 const LONG_TOKEN = /(?<![\w-])(?=[a-z_-]*\d)[\w-]{24,}/gi;
 const IPV4 = /(?<!\d)(?:\d{1,3}\.){3}\d{1,3}(?!\d)/g;
@@ -66,6 +71,8 @@ export function cleanText(text: string, siteHost: string): string {
     .replace(QUERY_PARAMETER, cleanQueryParameter)
     .replace(INCIDENT_ID, `$1${REMOVED}`)
     .replace(CALLER_LOCATION, `$1${REMOVED}`)
+    .replace(AWS_WAF_TOKEN, `$1${REMOVED}`)
+    .replace(AWS_WAF_SCRIPT, `https://${REMOVED}.token.awswaf.com/${REMOVED}/`)
     .replace(HEX_ID, REMOVED)
     .replace(LONG_TOKEN, REMOVED)
     .replace(IPV6_CANDIDATE, cleanIpv6)

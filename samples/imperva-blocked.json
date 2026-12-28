@@ -1,20 +1,16 @@
 {
-  "description": "Imperva block page with code 16. The page is built around an iframe that carries the code",
-  "origin": "synthetic",
+  "description": "Imperva block page with code 16, shortened",
+  "origin": "captured",
   "date": "2026-12-28",
   "response": {
     "url": "https://example.com/",
     "status": 403,
     "headers": {
       "content-type": "text/html",
-      "set-cookie": [
-        "visid_incap_0=[REMOVED]",
-        "nlbi_0=[REMOVED]",
-        "incap_ses_0_0=[REMOVED]"
-      ],
-      "x-iinfo": "[REMOVED]"
+      "x-iinfo": "[REMOVED]",
+      "set-cookie": ["visid_incap_0=[REMOVED]", "incap_ses_0_0=[REMOVED]"]
     },
-    "body": "<html style=\"height:100%\"><head><meta name=\"ROBOTS\" content=\"NOINDEX, NOFOLLOW\"></head><body style=\"margin:0px;height:100%\"><iframe id=\"main-iframe\" src=\"/_Incapsula_Resource?SWUDNSAI=[REMOVED]&xinfo=[REMOVED]&incident_id=[REMOVED]&edet=16&cinfo=[REMOVED]&cip=192.0.2.1\" frameborder=0 width=\"100%\" height=\"100%\">Request unsuccessful. Incapsula incident ID: [REMOVED]</iframe></body></html>"
+    "body": "<html style=\"height:100%\"><head><META NAME=\"ROBOTS\" CONTENT=\"NOINDEX, NOFOLLOW\"><script type=\"text/javascript\" src=\"/_Incapsula_Resource?SWJIYLWA=[REMOVED]\"></script></head><body style=\"margin:0px;height:100%\"><iframe id=\"main-iframe\" src=\"/_Incapsula_Resource?CWUDNSAI=[REMOVED]&xinfo=[REMOVED]&incident_id=[REMOVED]&edet=16&cinfo=[REMOVED]&rpinfo=[REMOVED]&cip=192.0.2.1&mth=[REMOVED]\" frameborder=0 width=\"100%\" height=\"100%\" marginheight=\"0px\" marginwidth=\"0px\">Request unsuccessful. Incapsula incident ID: [REMOVED]</iframe></body></html>"
   },
   "expected": {
     "block": {
@@ -48,10 +44,6 @@
           {
             "from": "cookie",
             "found": "incap_ses_"
-          },
-          {
-            "from": "cookie",
-            "found": "nlbi_"
           }
         ]
       }

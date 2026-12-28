@@ -1,15 +1,16 @@
 {
-  "description": "AWS WAF browser check with its documented status and header",
-  "origin": "synthetic",
+  "description": "AWS WAF browser check, shortened",
+  "origin": "captured",
   "date": "2026-12-28",
   "response": {
     "url": "https://example.com/",
     "status": 202,
     "headers": {
-      "content-type": "text/html",
+      "content-type": "text/html; charset=UTF-8",
+      "server": "CloudFront",
       "x-amzn-waf-action": "challenge"
     },
-    "body": "<!doctype html><html lang=\"en\"><head><title>Example</title></head><body><div id=\"challenge\"></div></body></html>"
+    "body": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <title></title>\n    <script type=\"text/javascript\">\n    window.awsWafCookieDomainList = [];\n    window.gokuProps = {\n\"key\":\"[REMOVED]\",\n          \"iv\":\"[REMOVED]\",\n          \"context\":\"[REMOVED]\"\n};\n    </script>\n    <script src=\"https://[REMOVED].token.awswaf.com/[REMOVED]/challenge.js\"></script>\n</head>\n<body>\n    <div id=\"challenge-container\"></div>\n</body>\n</html>"
   },
   "expected": {
     "block": {
