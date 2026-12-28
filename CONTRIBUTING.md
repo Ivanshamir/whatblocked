@@ -64,3 +64,11 @@ A good rule follows these points:
 ## Pull requests
 
 Keep each pull request to one topic. For a larger change, please open an issue first, so we can agree on the approach.
+
+A pull request that changes `src/` also builds the package. You can download it from the run of the Release workflow and try it out.
+
+## Releases
+
+Only the maintainer publishes. A change in `src/` that reaches `main` starts the release workflow. For other changes, the maintainer starts it by hand.
+
+[GitVersion](https://gitversion.net) works out the version number. Every commit on `main` raises the patch number, so some numbers are never published. To raise the minor or major number, add `+minor` or `+major` to the squash commit message.

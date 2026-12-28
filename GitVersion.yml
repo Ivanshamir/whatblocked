@@ -1,0 +1,7 @@
+workflow: TrunkBased/preview1
+next-version: 0.1.0
+major-version-bump-message: '\+(semver:\s?)?(breaking|major)'
+minor-version-bump-message: '\+(semver:\s?)?(feature|minor)'
+branches:
+  feature:
+    increment: Patch
