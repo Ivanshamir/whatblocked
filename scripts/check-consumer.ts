@@ -1,7 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import { mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
 
 // The oldest TypeScript version we support. Its "node" module resolution ignores
 // "exports" in package.json, so this also checks "main" and "types".
@@ -34,18 +34,27 @@ const TYPESCRIPT_CONFIG = {
   files: ['consumer.ts'],
 };
 
+// The release workflow passes the file that it will publish.
+const existingPackage = process.argv[2];
 const project = await mkdtemp(join(tmpdir(), 'whatblocked-'));
+
+function packProject(): string {
+  const fileName = execFileSync(
+    'npm',
+    ['pack', '--silent', '--pack-destination', project],
+    { encoding: 'utf8' },
+  ).trim();
+  return join(project, fileName);
+}
 
 function runInProject(command: string, ...args: string[]): void {
   execFileSync(command, args, { cwd: project, stdio: 'inherit' });
 }
 
 try {
-  const packageFile = execFileSync(
-    'npm',
-    ['pack', '--silent', '--pack-destination', project],
-    { encoding: 'utf8' },
-  ).trim();
+  const packageFile = existingPackage
+    ? resolve(existingPackage)
+    : packProject();
 
   await writeFile(join(project, 'package.json'), '{ "private": true }');
   await writeFile(join(project, 'consumer.ts'), TYPESCRIPT_CODE);
@@ -59,7 +68,7 @@ try {
     '--ignore-scripts',
     '--no-audit',
     '--no-fund',
-    `./${packageFile}`,
+    packageFile,
     OLDEST_TYPESCRIPT,
   );
 
