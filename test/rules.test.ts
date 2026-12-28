@@ -43,9 +43,15 @@ const patterns = allVendorRules.flatMap(({ signalRules, codeRules }) => [
   ...codeRules.flatMap((rule) => rule.layouts.map((layout) => layout.code)),
 ]);
 
+// On a slow machine, `recheck` can need more than its default of 10 seconds. It
+// then answers "unknown", which looks like an unsafe pattern.
+const RECHECK_TIMEOUT_MS = 60_000;
+
 for (const pattern of patterns) {
   test(`${pattern} cannot be slowed down by a hostile page`, async () => {
-    const { status } = await check(pattern.source, pattern.flags);
+    const { status } = await check(pattern.source, pattern.flags, {
+      timeout: RECHECK_TIMEOUT_MS,
+    });
     assert.equal(status, 'safe');
   });
 }
