@@ -1,0 +1,48 @@
+{
+  "description": "The site itself refuses the request. Cloudflare only passes the answer on",
+  "origin": "synthetic",
+  "date": "2026-12-28",
+  "response": {
+    "url": "https://example.com/",
+    "status": 403,
+    "headers": {
+      "cf-ray": "[REMOVED]",
+      "content-type": "application/json",
+      "server": "cloudflare"
+    },
+    "body": "{\"error\":\"forbidden\"}"
+  },
+  "expected": {
+    "block": {
+      "vendor": null,
+      "outcome": "unknown",
+      "level": null,
+      "certainty": "possible",
+      "code": null,
+      "reason": null,
+      "evidence": [
+        {
+          "from": "status",
+          "found": "403"
+        }
+      ]
+    },
+    "technologies": [
+      {
+        "name": "Cloudflare",
+        "category": "CDN",
+        "version": null,
+        "evidence": [
+          {
+            "from": "header",
+            "found": "cf-ray"
+          },
+          {
+            "from": "header",
+            "found": "server: cloudflare"
+          }
+        ]
+      }
+    ]
+  }
+}

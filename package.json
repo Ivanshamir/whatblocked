@@ -34,6 +34,7 @@
     "@biomejs/biome": "2.6.12",
     "@types/node": "^22.20.8",
     "publint": "^0.3.25",
+    "recheck": "^4.6.2",
     "typescript": "^7.1.2"
   }
 }

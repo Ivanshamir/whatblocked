@@ -1,0 +1,49 @@
+{
+  "description": "Cloudflare challenge page",
+  "origin": "synthetic",
+  "date": "2026-12-28",
+  "response": {
+    "url": "https://example.com/",
+    "status": 403,
+    "headers": {
+      "cf-mitigated": "challenge",
+      "cf-ray": "[REMOVED]",
+      "content-type": "text/html; charset=UTF-8",
+      "server": "cloudflare"
+    },
+    "body": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title></head><body><script>(function(){window._cf_chl_opt={cType:'managed',cZone:'example.com'};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/h/b/orchestrate/chl_page/v1';document.getElementsByTagName('head')[0].appendChild(a);}());</script></body></html>"
+  },
+  "expected": {
+    "block": {
+      "vendor": "cloudflare",
+      "outcome": "browser-check",
+      "level": 2,
+      "certainty": "confirmed",
+      "code": null,
+      "reason": null,
+      "evidence": [
+        {
+          "from": "header",
+          "found": "cf-mitigated: challenge"
+        }
+      ]
+    },
+    "technologies": [
+      {
+        "name": "Cloudflare",
+        "category": "CDN",
+        "version": null,
+        "evidence": [
+          {
+            "from": "header",
+            "found": "cf-ray"
+          },
+          {
+            "from": "header",
+            "found": "server: cloudflare"
+          }
+        ]
+      }
+    ]
+  }
+}

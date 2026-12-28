@@ -97,6 +97,10 @@ const privateValues: Record<string, [input: string, expected: string]> = {
     'data-cfemail="[REMOVED]"',
   ],
   'a ray ID': ['Ray ID: 8f1e2d3c4b5a6978-LHR', 'Ray ID: [REMOVED]'],
+  'the country and data center of the caller': [
+    '<p>Country: GB</p><p>Data center: lhr01</p> your IP address is in (GB) from',
+    '<p>Country: [REMOVED]</p><p>Data center: [REMOVED]</p> your IP address is in ([REMOVED]) from',
+  ],
   'a long token': ["cH: 'kJ8s_dK2-lP0qWe7RtYuI9oPzX'", "cH: '[REMOVED]'"],
 };
 

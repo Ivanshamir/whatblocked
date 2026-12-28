@@ -1,0 +1,48 @@
+{
+  "description": "Cloudflare rate limit page, shortened. Captured from the documented test address for error pages",
+  "origin": "captured",
+  "date": "2026-12-28",
+  "response": {
+    "url": "https://example.com/",
+    "status": 429,
+    "headers": {
+      "cf-ray": "[REMOVED]",
+      "content-type": "text/html; charset=UTF-8",
+      "server": "cloudflare"
+    },
+    "body": "<!doctype html>\n<html class=\"no-js\" lang=\"en-US\">\n    <head>\n        <title>Access denied | example.com used Cloudflare to restrict access | example.com | Cloudflare</title>\n    </head>\n    <body>\n        <div id=\"cf-wrapper\">\n            <div id=\"cf-error-details\" class=\"p-0\">\n                <header>\n                    <h1>\n                        <span data-translate=\"error\">Error</span>\n                        <span>1015</span>\n                    </h1>\n                    <h2>\n                        You are being rate limited\n                    </h2>\n                </header>\n            </div>\n            <span class=\"hidden\" id=\"cf-footer-ip\">192.0.2.1</span>\n        </div>\n    </body>\n</html>\n"
+  },
+  "expected": {
+    "block": {
+      "vendor": "cloudflare",
+      "outcome": "rate-limited",
+      "level": 1,
+      "certainty": "confirmed",
+      "code": "1015",
+      "reason": "rate",
+      "evidence": [
+        {
+          "from": "body",
+          "found": "error_code=1015"
+        }
+      ]
+    },
+    "technologies": [
+      {
+        "name": "Cloudflare",
+        "category": "CDN",
+        "version": null,
+        "evidence": [
+          {
+            "from": "header",
+            "found": "cf-ray"
+          },
+          {
+            "from": "header",
+            "found": "server: cloudflare"
+          }
+        ]
+      }
+    ]
+  }
+}

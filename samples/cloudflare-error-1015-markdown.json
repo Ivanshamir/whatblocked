@@ -1,0 +1,48 @@
+{
+  "description": "The same rate limit error as Markdown, sent when the client accepts text/markdown. Shortened",
+  "origin": "captured",
+  "date": "2026-12-28",
+  "response": {
+    "url": "https://example.com/",
+    "status": 429,
+    "headers": {
+      "cf-ray": "[REMOVED]",
+      "content-type": "text/markdown; charset=utf-8",
+      "server": "cloudflare"
+    },
+    "body": "---\nerror_code: 1015\nerror_name: rate_limited\nerror_category: rate_limit\nstatus: 429\nray_id: [REMOVED]\nzone: example.com\ncloudflare_error: true\nretryable: true\nretry_after: 30\n---\n\n# Error 1015: You are being rate limited\n"
+  },
+  "expected": {
+    "block": {
+      "vendor": "cloudflare",
+      "outcome": "rate-limited",
+      "level": 1,
+      "certainty": "confirmed",
+      "code": "1015",
+      "reason": "rate",
+      "evidence": [
+        {
+          "from": "body",
+          "found": "error_code=1015"
+        }
+      ]
+    },
+    "technologies": [
+      {
+        "name": "Cloudflare",
+        "category": "CDN",
+        "version": null,
+        "evidence": [
+          {
+            "from": "header",
+            "found": "cf-ray"
+          },
+          {
+            "from": "header",
+            "found": "server: cloudflare"
+          }
+        ]
+      }
+    ]
+  }
+}

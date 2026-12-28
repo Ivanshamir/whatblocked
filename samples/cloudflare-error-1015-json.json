@@ -1,0 +1,48 @@
+{
+  "description": "The same rate limit error as JSON, sent when the client accepts application/json. Shortened",
+  "origin": "captured",
+  "date": "2026-12-28",
+  "response": {
+    "url": "https://example.com/",
+    "status": 429,
+    "headers": {
+      "cf-ray": "[REMOVED]",
+      "content-type": "application/json; charset=utf-8",
+      "server": "cloudflare"
+    },
+    "body": "{\"type\":\"https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-1xxx-errors/error-1015/\",\"title\":\"Error 1015: You are being rate limited\",\"status\":429,\"instance\":\"[REMOVED]\",\"error_code\":1015,\"error_name\":\"rate_limited\",\"error_category\":\"rate_limit\",\"ray_id\":\"[REMOVED]\",\"zone\":\"example.com\",\"cloudflare_error\":true,\"retryable\":true,\"retry_after\":30}\n"
+  },
+  "expected": {
+    "block": {
+      "vendor": "cloudflare",
+      "outcome": "rate-limited",
+      "level": 1,
+      "certainty": "confirmed",
+      "code": "1015",
+      "reason": "rate",
+      "evidence": [
+        {
+          "from": "body",
+          "found": "error_code=1015"
+        }
+      ]
+    },
+    "technologies": [
+      {
+        "name": "Cloudflare",
+        "category": "CDN",
+        "version": null,
+        "evidence": [
+          {
+            "from": "header",
+            "found": "cf-ray"
+          },
+          {
+            "from": "header",
+            "found": "server: cloudflare"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -40,6 +40,8 @@ const KEPT_QUERY_PARAMETERS = new Set(['edet', 'cip']);
 const QUERY_PARAMETER = /([?&](?:amp;)?)([\w-]+)=[^&"'\s<>]*/g;
 const EMAIL = /[\w.+-]{1,64}(?:@|%40)[\w-]{1,63}(?:\.[\w-]{1,63}){1,8}/g;
 const INCIDENT_ID = /(incident[ _]id\W{1,3})[\d-]+/gi;
+const CALLER_LOCATION =
+  /((?:Country|Data center): |your IP address is in \()[^<)\n]{1,60}/g;
 const HEX_ID = /\b[0-9a-f]{16,}(?:-[a-z]{3})?\b/gi;
 const LONG_TOKEN = /(?<![\w-])(?=[a-z_-]*\d)[\w-]{24,}/gi;
 const IPV4 = /(?<!\d)(?:\d{1,3}\.){3}\d{1,3}(?!\d)/g;
@@ -63,6 +65,7 @@ export function cleanText(text: string, siteHost: string): string {
     .replace(EMAIL, EXAMPLE_EMAIL)
     .replace(QUERY_PARAMETER, cleanQueryParameter)
     .replace(INCIDENT_ID, `$1${REMOVED}`)
+    .replace(CALLER_LOCATION, `$1${REMOVED}`)
     .replace(HEX_ID, REMOVED)
     .replace(LONG_TOKEN, REMOVED)
     .replace(IPV6_CANDIDATE, cleanIpv6)

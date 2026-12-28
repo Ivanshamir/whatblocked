@@ -1,0 +1,35 @@
+{
+  "description": "Cloudflare DNS error page, shortened. It is a site problem, not a block",
+  "origin": "captured",
+  "date": "2026-12-28",
+  "response": {
+    "url": "https://example.com/",
+    "status": 409,
+    "headers": {
+      "cf-ray": "[REMOVED]",
+      "content-type": "text/html; charset=UTF-8",
+      "server": "cloudflare"
+    },
+    "body": "<!doctype html>\n<html class=\"no-js\" lang=\"en-US\">\n    <head>\n        <title>DNS resolution error | example.com | Cloudflare</title>\n    </head>\n    <body>\n        <div id=\"cf-wrapper\">\n            <div id=\"cf-error-details\" class=\"p-0\">\n                <header>\n                    <h1>\n                        <span data-translate=\"error\">Error</span>\n                        <span>1001</span>\n                    </h1>\n                    <h2>\n                        DNS resolution error\n                    </h2>\n                </header>\n            </div>\n            <span class=\"hidden\" id=\"cf-footer-ip\">192.0.2.1</span>\n        </div>\n    </body>\n</html>\n"
+  },
+  "expected": {
+    "block": null,
+    "technologies": [
+      {
+        "name": "Cloudflare",
+        "category": "CDN",
+        "version": null,
+        "evidence": [
+          {
+            "from": "header",
+            "found": "cf-ray"
+          },
+          {
+            "from": "header",
+            "found": "server: cloudflare"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "description": "Cloudflare page that says you have been blocked",
+  "origin": "synthetic",
+  "date": "2026-12-28",
+  "response": {
+    "url": "https://example.com/",
+    "status": 403,
+    "headers": {
+      "cf-ray": "[REMOVED]",
+      "content-type": "text/html; charset=UTF-8",
+      "server": "cloudflare"
+    },
+    "body": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Attention Required! | Cloudflare</title></head><body><div id=\"cf-wrapper\"><div id=\"cf-error-details\" class=\"cf-error-details-wrapper\"><h1 data-translate=\"block_headline\">Sorry, you have been blocked</h1></div><span id=\"cf-footer-ip\">192.0.2.1</span></div></body></html>"
+  },
+  "expected": {
+    "block": {
+      "vendor": "cloudflare",
+      "outcome": "denied",
+      "level": 4,
+      "certainty": "likely",
+      "code": null,
+      "reason": null,
+      "evidence": [
+        {
+          "from": "body",
+          "found": "<div id=\"cf-error-details\""
+        },
+        {
+          "from": "body",
+          "found": "data-translate=\"block_headline\""
+        }
+      ]
+    },
+    "technologies": [
+      {
+        "name": "Cloudflare",
+        "category": "CDN",
+        "version": null,
+        "evidence": [
+          {
+            "from": "header",
+            "found": "cf-ray"
+          },
+          {
+            "from": "header",
+            "found": "server: cloudflare"
+          }
+        ]
+      }
+    ]
+  }
+}

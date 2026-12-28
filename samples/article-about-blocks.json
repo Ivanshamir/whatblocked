@@ -1,0 +1,18 @@
+{
+  "description": "A normal article that quotes block messages and shows their code",
+  "origin": "synthetic",
+  "date": "2026-12-28",
+  "response": {
+    "url": "https://example.com/",
+    "status": 200,
+    "headers": {
+      "content-type": "text/html; charset=UTF-8",
+      "server": "nginx"
+    },
+    "body": "<!doctype html><title>Fixing \"Error 1020\"</title><p>You see \"Sorry, you have been blocked\" or \"Error code 1020\".</p>\n<pre>&lt;div id=\"cf-error-details\"&gt;&lt;h1 data-translate=\"block_headline\"&gt;</pre>\n<pre>&lt;span class=\"cf-code-label\"&gt;Error code &lt;span&gt;1020&lt;/span&gt;</pre>\n<pre>{\"error_code\": 1015, \"cloudflare_error\": true}</pre>\n<pre>window._cf_chl_opt = {}; a.src = '/cdn-cgi/challenge-platform/';</pre>"
+  },
+  "expected": {
+    "block": null,
+    "technologies": []
+  }
+}
