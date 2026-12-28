@@ -1,0 +1,60 @@
+{
+  "description": "Imperva block page with code 16. The page is built around an iframe that carries the code",
+  "origin": "synthetic",
+  "date": "2026-12-28",
+  "response": {
+    "url": "https://example.com/",
+    "status": 403,
+    "headers": {
+      "content-type": "text/html",
+      "set-cookie": [
+        "visid_incap_0=[REMOVED]",
+        "nlbi_0=[REMOVED]",
+        "incap_ses_0_0=[REMOVED]"
+      ],
+      "x-iinfo": "[REMOVED]"
+    },
+    "body": "<html style=\"height:100%\"><head><meta name=\"ROBOTS\" content=\"NOINDEX, NOFOLLOW\"></head><body style=\"margin:0px;height:100%\"><iframe id=\"main-iframe\" src=\"/_Incapsula_Resource?SWUDNSAI=[REMOVED]&xinfo=[REMOVED]&incident_id=[REMOVED]&edet=16&cinfo=[REMOVED]&cip=192.0.2.1\" frameborder=0 width=\"100%\" height=\"100%\">Request unsuccessful. Incapsula incident ID: [REMOVED]</iframe></body></html>"
+  },
+  "expected": {
+    "block": {
+      "vendor": "imperva",
+      "outcome": "denied",
+      "level": 4,
+      "certainty": "confirmed",
+      "code": "16",
+      "reason": "site-rule",
+      "evidence": [
+        {
+          "from": "body",
+          "found": "edet=16"
+        }
+      ]
+    },
+    "technologies": [
+      {
+        "name": "Imperva",
+        "category": "WAF",
+        "version": null,
+        "evidence": [
+          {
+            "from": "header",
+            "found": "x-iinfo"
+          },
+          {
+            "from": "cookie",
+            "found": "visid_incap_"
+          },
+          {
+            "from": "cookie",
+            "found": "incap_ses_"
+          },
+          {
+            "from": "cookie",
+            "found": "nlbi_"
+          }
+        ]
+      }
+    ]
+  }
+}

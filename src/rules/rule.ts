@@ -29,21 +29,21 @@ export interface SignalRule extends RuleOrigin {
   signals: readonly Signal[];
 }
 
-/** Reads the code on a vendor's error page and looks up what it means. */
+/**
+ * Reads the code on a vendor's error page and looks up what it means. A code in
+ * `meanings` is documented by the vendor, so the result is "confirmed". Any
+ * other code is "likely".
+ */
 export interface CodeRule extends RuleOrigin {
-  certainty: Certainty;
   /** Names the code in the evidence, such as "error_code=1015". */
   codeName: string;
   layouts: readonly PageLayout[];
   meanings: Readonly<Record<string, CodeMeaning>>;
-  /** What a code means when it is missing from `meanings`. */
-  otherCodes: CodeMeaning | 'not-a-block';
+  otherCodes: CodeMeaning;
 }
 
-export interface CodeMeaning {
-  outcome: Outcome;
-  reason: BlockReason | null;
-}
+export type CodeMeaning =
+  { outcome: Outcome; reason: BlockReason | null } | 'not-a-block';
 
 export interface PageLayout {
   /** How the body begins, for formats where text further down proves nothing. */
@@ -54,13 +54,20 @@ export interface PageLayout {
   code: RegExp;
 }
 
-export type Signal = HeaderSignal | BodyTextSignal | BodyPatternSignal;
+export type Signal =
+  HeaderSignal | CookieSignal | BodyTextSignal | BodyPatternSignal;
 
 export interface HeaderSignal {
   from: 'header';
   name: string;
   /** Lower case. Leave it out when the header only has to exist. */
   value?: string;
+}
+
+export interface CookieSignal {
+  from: 'cookie';
+  /** Only the start of the name, because the rest can identify the site. */
+  namePrefix: string;
 }
 
 export interface BodyTextSignal {

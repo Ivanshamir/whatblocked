@@ -1,0 +1,47 @@
+{
+  "description": "A normal page behind Imperva. Imperva adds its script and cookies, but blocks nothing",
+  "origin": "synthetic",
+  "date": "2026-12-28",
+  "response": {
+    "url": "https://example.com/",
+    "status": 200,
+    "headers": {
+      "content-type": "text/html",
+      "set-cookie": [
+        "visid_incap_0=[REMOVED]",
+        "nlbi_0=[REMOVED]",
+        "incap_ses_0_0=[REMOVED]"
+      ],
+      "x-iinfo": "[REMOVED]"
+    },
+    "body": "<!doctype html><title>Example</title><h1>Welcome</h1><script src=\"/_Incapsula_Resource?SWJIYLWA=[REMOVED]\"></script>"
+  },
+  "expected": {
+    "block": null,
+    "technologies": [
+      {
+        "name": "Imperva",
+        "category": "WAF",
+        "version": null,
+        "evidence": [
+          {
+            "from": "header",
+            "found": "x-iinfo"
+          },
+          {
+            "from": "cookie",
+            "found": "visid_incap_"
+          },
+          {
+            "from": "cookie",
+            "found": "incap_ses_"
+          },
+          {
+            "from": "cookie",
+            "found": "nlbi_"
+          }
+        ]
+      }
+    ]
+  }
+}

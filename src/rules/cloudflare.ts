@@ -56,7 +56,6 @@ export const cloudflare: VendorRules = {
   codeRules: [
     {
       id: 'cloudflare.error-code',
-      certainty: 'confirmed',
       codeName: 'error_code',
       layouts: [
         {

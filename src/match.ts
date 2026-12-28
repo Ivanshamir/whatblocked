@@ -2,6 +2,7 @@ import { createBlock, type RuleMatch } from './block.js';
 import type { NormalizedResponse } from './normalize.js';
 import type {
   CodeRule,
+  CookieSignal,
   HeaderSignal,
   PageLayout,
   Signal,
@@ -55,7 +56,8 @@ function matchCodeRule(
   const code = readCode(rule.layouts, response.body);
   if (code === null) return null;
 
-  const meaning = rule.meanings[code] ?? rule.otherCodes;
+  const documentedMeaning = rule.meanings[code];
+  const meaning = documentedMeaning ?? rule.otherCodes;
   if (meaning === 'not-a-block') return { ruleId: rule.id, block: null };
 
   return {
@@ -63,7 +65,7 @@ function matchCodeRule(
     block: createBlock({
       vendor,
       outcome: meaning.outcome,
-      certainty: rule.certainty,
+      certainty: documentedMeaning ? 'confirmed' : 'likely',
       code,
       reason: meaning.reason,
       evidence: [{ from: 'body', found: `${rule.codeName}=${code}` }],
@@ -95,6 +97,7 @@ function matchSignal(
   response: NormalizedResponse,
 ): Evidence | null {
   if (signal.from === 'header') return matchHeader(signal, response);
+  if (signal.from === 'cookie') return matchCookie(signal, response);
 
   if ('pattern' in signal) {
     return signal.pattern.test(response.body)
@@ -104,6 +107,18 @@ function matchSignal(
   return response.body.includes(signal.text)
     ? { from: 'body', found: signal.text }
     : null;
+}
+
+function matchCookie(
+  { namePrefix }: CookieSignal,
+  response: NormalizedResponse,
+): Evidence | null {
+  for (const name of response.cookieNames) {
+    if (name.startsWith(namePrefix)) {
+      return { from: 'cookie', found: namePrefix };
+    }
+  }
+  return null;
 }
 
 function matchHeader(
