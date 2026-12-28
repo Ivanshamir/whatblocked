@@ -1,0 +1,30 @@
+{
+  "description": "A normal login page that loads a Fastly challenge inside the page. The visitor still gets the page",
+  "origin": "synthetic",
+  "date": "2026-12-28",
+  "response": {
+    "url": "https://example.com/",
+    "status": 200,
+    "headers": {
+      "content-type": "text/html",
+      "x-served-by": "cache-[REMOVED]"
+    },
+    "body": "<!doctype html><html lang=\"en\"><head><title>Log in</title><script src=\"/_fs-ch-[REMOVED]/challenge.js\" defer></script></head><body><h1>Log in</h1><div class=\"fastly-challenge\"></div></body></html>"
+  },
+  "expected": {
+    "block": null,
+    "technologies": [
+      {
+        "name": "Fastly",
+        "category": "CDN",
+        "version": null,
+        "evidence": [
+          {
+            "from": "header",
+            "found": "x-served-by: cache-"
+          }
+        ]
+      }
+    ]
+  }
+}

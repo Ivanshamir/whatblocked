@@ -1,0 +1,43 @@
+{
+  "description": "AWS WAF browser check with its documented status and header",
+  "origin": "synthetic",
+  "date": "2026-12-28",
+  "response": {
+    "url": "https://example.com/",
+    "status": 202,
+    "headers": {
+      "content-type": "text/html",
+      "x-amzn-waf-action": "challenge"
+    },
+    "body": "<!doctype html><html lang=\"en\"><head><title>Example</title></head><body><div id=\"challenge\"></div></body></html>"
+  },
+  "expected": {
+    "block": {
+      "vendor": "aws-waf",
+      "outcome": "browser-check",
+      "level": 2,
+      "certainty": "confirmed",
+      "code": null,
+      "reason": null,
+      "evidence": [
+        {
+          "from": "header",
+          "found": "x-amzn-waf-action: challenge"
+        }
+      ]
+    },
+    "technologies": [
+      {
+        "name": "AWS WAF",
+        "category": "WAF",
+        "version": null,
+        "evidence": [
+          {
+            "from": "header",
+            "found": "x-amzn-waf-action"
+          }
+        ]
+      }
+    ]
+  }
+}

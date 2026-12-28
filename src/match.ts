@@ -122,14 +122,22 @@ function matchCookie(
 }
 
 function matchHeader(
-  { name, value }: HeaderSignal,
+  { name, value, valuePrefix }: HeaderSignal,
   response: NormalizedResponse,
 ): Evidence | null {
-  const values = response.headers.get(name);
+  const values = response.headers.get(name)?.map((item) => item.toLowerCase());
   if (!values) return null;
-  // Only the name is reported, because the value may be private.
-  if (value === undefined) return { from: 'header', found: name };
 
-  const isMatch = values.some((item) => item.toLowerCase() === value);
-  return isMatch ? { from: 'header', found: `${name}: ${value}` } : null;
+  if (value !== undefined) {
+    return values.includes(value)
+      ? { from: 'header', found: `${name}: ${value}` }
+      : null;
+  }
+  if (valuePrefix !== undefined) {
+    return values.some((item) => item.startsWith(valuePrefix))
+      ? { from: 'header', found: `${name}: ${valuePrefix}` }
+      : null;
+  }
+  // Only the name is reported, because the value may be private.
+  return { from: 'header', found: name };
 }

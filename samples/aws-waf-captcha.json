@@ -1,0 +1,43 @@
+{
+  "description": "AWS WAF CAPTCHA with its documented status and header",
+  "origin": "synthetic",
+  "date": "2026-12-28",
+  "response": {
+    "url": "https://example.com/",
+    "status": 405,
+    "headers": {
+      "content-type": "text/html",
+      "x-amzn-waf-action": "captcha"
+    },
+    "body": "<!doctype html><html lang=\"en\"><head><title>Example</title></head><body><div id=\"captcha\"></div></body></html>"
+  },
+  "expected": {
+    "block": {
+      "vendor": "aws-waf",
+      "outcome": "captcha",
+      "level": 3,
+      "certainty": "confirmed",
+      "code": null,
+      "reason": null,
+      "evidence": [
+        {
+          "from": "header",
+          "found": "x-amzn-waf-action: captcha"
+        }
+      ]
+    },
+    "technologies": [
+      {
+        "name": "AWS WAF",
+        "category": "WAF",
+        "version": null,
+        "evidence": [
+          {
+            "from": "header",
+            "found": "x-amzn-waf-action"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -34,7 +34,7 @@ export const cloudflare: VendorRules = {
         {
           from: 'body',
           name: 'window._cf_chl_opt',
-          pattern: /<script[^>]{0,200}>[^<]{0,200}window\._cf_chl_opt\s?=/,
+          pattern: /<script[^<]{0,400}window\._cf_chl_opt\s?=/,
         },
         { from: 'body', text: '/cdn-cgi/challenge-platform/' },
       ],

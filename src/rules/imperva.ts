@@ -1,5 +1,8 @@
 import type { CodeMeaning, VendorRules } from './rule.js';
 
+const BLOCK_CODE =
+  /src="\/_Incapsula_Resource\?[^"]{0,2000}[?&;]edet=(\d{1,3})\b/;
+
 const blockedBySiteRule: CodeMeaning = {
   outcome: 'denied',
   reason: 'site-rule',
@@ -32,11 +35,10 @@ export const imperva: VendorRules = {
     {
       id: 'imperva.edet',
       codeName: 'edet',
+      // The order of the iframe's attributes is not documented.
       layouts: [
-        {
-          marker: 'id="main-iframe"',
-          code: /<iframe\s[^>]{0,200}src="\/_Incapsula_Resource\?[^"]{0,2000}[?&;]edet=(\d{1,3})\b/,
-        },
+        { marker: '<iframe id="main-iframe"', code: BLOCK_CODE },
+        { marker: '<iframe src="/_Incapsula_Resource?', code: BLOCK_CODE },
       ],
       meanings: {
         ...Object.fromEntries(

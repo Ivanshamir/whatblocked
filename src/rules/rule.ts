@@ -62,6 +62,8 @@ export interface HeaderSignal {
   name: string;
   /** Lower case. Leave it out when the header only has to exist. */
   value?: string;
+  /** Lower case. For values that start the same but end with private data. */
+  valuePrefix?: string;
 }
 
 export interface CookieSignal {

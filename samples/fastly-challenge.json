@@ -1,0 +1,47 @@
+{
+  "description": "Fastly challenge on its own page, sent with status 200",
+  "origin": "synthetic",
+  "date": "2026-12-28",
+  "response": {
+    "url": "https://example.com/",
+    "status": 200,
+    "headers": {
+      "content-type": "text/html",
+      "x-served-by": "cache-[REMOVED]"
+    },
+    "body": "<!doctype html><html lang=\"en\"><head><title>Client Challenge</title><script src=\"/_fs-ch-[REMOVED]/script.js\" defer></script></head><body><noscript>Enable JavaScript to continue.</noscript></body></html>"
+  },
+  "expected": {
+    "block": {
+      "vendor": "fastly",
+      "outcome": "browser-check",
+      "level": 2,
+      "certainty": "likely",
+      "code": null,
+      "reason": null,
+      "evidence": [
+        {
+          "from": "body",
+          "found": "<title>Client Challenge</title>"
+        },
+        {
+          "from": "body",
+          "found": "/_fs-ch-"
+        }
+      ]
+    },
+    "technologies": [
+      {
+        "name": "Fastly",
+        "category": "CDN",
+        "version": null,
+        "evidence": [
+          {
+            "from": "header",
+            "found": "x-served-by: cache-"
+          }
+        ]
+      }
+    ]
+  }
+}
