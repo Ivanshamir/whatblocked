@@ -1,0 +1,53 @@
+name: Missed or wrong block
+description: A block was not reported, or the result is wrong.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This issue is public.** Before you paste anything, remove IP addresses, cookies, tokens, ray IDs and incident IDs. Block pages often contain your own IP address.
+  - type: dropdown
+    id: problem
+    attributes:
+      label: What went wrong?
+      options:
+        - A block was not reported
+        - The block was reported with the wrong details
+        - A normal page was reported as a block
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version of whatblocked
+    validations:
+      required: true
+  - type: textarea
+    id: response
+    attributes:
+      label: Response
+      description: The status, the headers and the part of the body that matters. Remove private data first.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Result of inspect
+      render: json
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What should the result be, and how do you know?
+      description: A link to the vendor's documentation helps a lot.
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Private data
+      options:
+        - label: I removed IP addresses, cookies, tokens, ray IDs and incident IDs.
+          required: true

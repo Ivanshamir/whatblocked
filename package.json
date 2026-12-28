@@ -2,6 +2,23 @@
   "name": "whatblocked",
   "version": "0.0.0",
   "description": "Find out which bot protection blocked your request, how hard the block is, and why.",
+  "keywords": [
+    "bot-protection",
+    "blocked",
+    "waf",
+    "captcha",
+    "rate-limit",
+    "cloudflare",
+    "imperva",
+    "aws-waf",
+    "fastly"
+  ],
+  "homepage": "https://github.com/Ivanshamir/whatblocked#readme",
+  "bugs": "https://github.com/Ivanshamir/whatblocked/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Ivanshamir/whatblocked.git"
+  },
   "license": "MIT",
   "author": "Shamir Imtiaz <shamirimtiaz.ice@gmail.com>",
   "type": "module",

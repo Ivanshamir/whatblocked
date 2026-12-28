@@ -1,0 +1,39 @@
+name: New vendor
+description: Ask for support for another bot protection.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This issue is public.** Before you paste anything, remove IP addresses, cookies, tokens, ray IDs and incident IDs. Block pages often contain your own IP address.
+  - type: input
+    id: vendor
+    attributes:
+      label: Vendor
+    validations:
+      required: true
+  - type: textarea
+    id: signals
+    attributes:
+      label: How can we recognise its block page?
+      description: For example a header, a cookie name or an element ID. Do not copy rules from another tool.
+    validations:
+      required: true
+  - type: input
+    id: documentation
+    attributes:
+      label: Link to the vendor's documentation
+      description: Leave this empty if the vendor does not document it.
+  - type: textarea
+    id: response
+    attributes:
+      label: Example response
+      description: The status, the headers and the part of the body that matters. Remove private data first.
+      render: text
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Private data
+      options:
+        - label: I removed IP addresses, cookies, tokens, ray IDs and incident IDs.
+          required: true
