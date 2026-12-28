@@ -28,6 +28,13 @@ test('replaces the address and host name of the site', () => {
   );
 });
 
+test('replaces a host name that contains regular expression characters', () => {
+  assert.equal(
+    cleanText('https://a+b.test/', 'a+b.test'),
+    'https://example.com/',
+  );
+});
+
 test('keeps only known headers', () => {
   assert.deepEqual(
     cleanHeaders({

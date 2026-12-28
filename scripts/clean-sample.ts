@@ -81,7 +81,7 @@ export function cleanText(text: string, siteHost: string): string {
 
 function siteHostPattern(siteHost: string): RegExp {
   const withoutWww = siteHost.replace(/^www\./, '');
-  return new RegExp(withoutWww.replace(/[.[\]]/g, '\\$&'), 'gi');
+  return new RegExp(withoutWww.replace(/[\\^$.*+?()[\]{}|]/g, '\\$&'), 'gi');
 }
 
 function cleanQueryParameter(
