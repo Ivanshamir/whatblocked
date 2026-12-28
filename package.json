@@ -27,7 +27,7 @@
     "lint": "biome ci .",
     "format": "biome check --write .",
     "test": "npm run build && node --test \"test/**/*.test.ts\"",
-    "check:package": "npm run build && publint && attw --pack . --profile esm-only"
+    "check:package": "npm run build && publint && attw --pack . --profile esm-only && node scripts/check-consumer.ts"
   },
   "devDependencies": {
     "@arethetypeswrong/cli": "^0.18.6",
