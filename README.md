@@ -1,5 +1,9 @@
 # whatblocked
 
+[![NPM Version][npm-version-image]][npm-url]
+[![NPM Downloads][npm-downloads-image]][npm-url]
+[![Build Status][ci-image]][ci-url]
+
 Find out which bot protection blocked your request, how hard the block is, and why.
 
 `whatblocked` reads an HTTP response that you already have. It works offline and has no dependencies.
@@ -131,3 +135,9 @@ For a security problem, follow the [security policy](SECURITY.md) instead.
 ## License
 
 [MIT](LICENSE)
+
+[ci-image]: https://img.shields.io/github/actions/workflow/status/Ivanshamir/whatblocked/ci.yml?branch=main
+[ci-url]: https://github.com/Ivanshamir/whatblocked/actions/workflows/ci.yml?query=branch%3Amain
+[npm-downloads-image]: https://img.shields.io/npm/dm/whatblocked
+[npm-url]: https://www.npmjs.com/package/whatblocked
+[npm-version-image]: https://img.shields.io/npm/v/whatblocked
