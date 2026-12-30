@@ -27,8 +27,15 @@ const HEADER_CLEANERS = new Map<string, HeaderCleaner>([
   ['server', cleanText],
   ['cf-mitigated', cleanText],
   ['x-amzn-waf-action', cleanText],
+  ['x-datadome', cleanText],
+  ['x-vercel-mitigated', cleanText],
   ['cf-ray', () => REMOVED],
   ['x-iinfo', () => REMOVED],
+  ['akamai-grn', () => REMOVED],
+  ['eo-log-uuid', () => REMOVED],
+  ['x-azure-ref', () => REMOVED],
+  ['x-kpsdk-ct', () => REMOVED],
+  ['x-vercel-id', () => REMOVED],
   ['x-served-by', cleanServedBy],
   ['set-cookie', cleanCookie],
 ]);
@@ -47,6 +54,13 @@ const CALLER_LOCATION =
 const AWS_WAF_TOKEN = /("(?:key|iv|context)":\s{0,5}")[^"]{1,5000}/g;
 const AWS_WAF_SCRIPT =
   /https:\/\/[^/"\s]{1,100}\.(token|captcha)\.awswaf\.com\/[^"\s]{1,200}\//g;
+const DATADOME_TOKEN = /('(?:cid|hsh|e|cookie)':')[^']{1,2000}/g;
+const DATADOME_SITE_NUMBER = /'s':\d{1,20}/g;
+const AKAMAI_REFERENCE =
+  /\b(\d{1,3}(?:\.|&#46;))[0-9a-f]{5,12}(?:(?:\.|&#46;)[0-9a-f]{5,12}){2}\b/g;
+const AZURE_REFERENCE = /(Ref [ABC]: )[\w:-]{1,64}/g;
+// It starts with the region that answered, which shows where the caller is.
+const VERCEL_REQUEST_ID = /\b[a-z]{3}\d{1,2}::[\w:-]{8,100}/g;
 const HEX_ID = /\b[0-9a-f]{16,}(?:-[a-z]{3})?\b/gi;
 const LONG_TOKEN = /(?<![\w-])(?=[a-z_-]*\d)[\w-]{24,}/gi;
 const IPV4 = /(?<!\d)(?:\d{1,3}\.){3}\d{1,3}(?!\d)/g;
@@ -73,6 +87,11 @@ export function cleanText(text: string, siteHost: string): string {
     .replace(CALLER_LOCATION, `$1${REMOVED}`)
     .replace(AWS_WAF_TOKEN, `$1${REMOVED}`)
     .replace(AWS_WAF_SCRIPT, `https://${REMOVED}.$1.awswaf.com/${REMOVED}/`)
+    .replace(DATADOME_TOKEN, `$1${REMOVED}`)
+    .replace(DATADOME_SITE_NUMBER, "'s':0")
+    .replace(AKAMAI_REFERENCE, `$1${REMOVED}`)
+    .replace(AZURE_REFERENCE, `$1${REMOVED}`)
+    .replace(VERCEL_REQUEST_ID, REMOVED)
     .replace(HEX_ID, REMOVED)
     .replace(LONG_TOKEN, REMOVED)
     .replace(IPV6_CANDIDATE, cleanIpv6)
@@ -80,8 +99,13 @@ export function cleanText(text: string, siteHost: string): string {
 }
 
 function siteHostPattern(siteHost: string): RegExp {
-  const withoutWww = siteHost.replace(/^www\./, '');
-  return new RegExp(withoutWww.replace(/[\\^$.*+?()[\]{}|]/g, '\\$&'), 'gi');
+  const escaped = siteHost
+    .replace(/^www\./, '')
+    .replace(/[\\^$.*+?()[\]{}|]/g, '\\$&')
+    // Akamai writes the dots and hyphens of the name as character codes.
+    .replaceAll('\\.', '(?:\\.|&#46;)')
+    .replaceAll('-', '(?:-|&#45;)');
+  return new RegExp(escaped, 'gi');
 }
 
 function cleanQueryParameter(

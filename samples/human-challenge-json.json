@@ -1,0 +1,51 @@
+{
+  "description": "The JSON that HUMAN (PerimeterX) sends to a script, with the fields from its documentation.",
+  "origin": "synthetic",
+  "date": "2026-12-30",
+  "response": {
+    "url": "https://example.com/",
+    "status": 403,
+    "headers": {
+      "content-type": "application/json",
+      "set-cookie": ["_pxhd=[REMOVED]"]
+    },
+    "body": "{\"appId\":\"[REMOVED]\",\"jsClientSrc\":\"/[REMOVED]/init.js\",\"firstPartyEnabled\":true,\"vid\":\"\",\"uuid\":\"[REMOVED]\",\"hostUrl\":\"/[REMOVED]/xhr\",\"blockScript\":\"/[REMOVED]/captcha/captcha.js?a=[REMOVED]\"}"
+  },
+  "expected": {
+    "block": {
+      "vendor": "human",
+      "outcome": "captcha",
+      "level": 3,
+      "certainty": "confirmed",
+      "code": null,
+      "reason": null,
+      "evidence": [
+        {
+          "from": "body",
+          "found": "\"appId\""
+        },
+        {
+          "from": "body",
+          "found": "\"jsClientSrc\":"
+        },
+        {
+          "from": "body",
+          "found": "\"blockScript\":"
+        }
+      ]
+    },
+    "technologies": [
+      {
+        "name": "HUMAN",
+        "category": "Bot management",
+        "version": null,
+        "evidence": [
+          {
+            "from": "cookie",
+            "found": "_pxhd"
+          }
+        ]
+      }
+    ]
+  }
+}

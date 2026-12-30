@@ -1,0 +1,48 @@
+{
+  "description": "A request that Tencent EdgeOne refused because of a custom rule, a rate limit or a bot rule. The status and the headers come from its documentation.",
+  "origin": "synthetic",
+  "date": "2026-12-30",
+  "response": {
+    "url": "https://example.com/",
+    "status": 567,
+    "headers": {
+      "content-type": "text/html",
+      "server": "TencentEdgeOne",
+      "eo-log-uuid": "[REMOVED]"
+    },
+    "body": ""
+  },
+  "expected": {
+    "block": {
+      "vendor": "edgeone",
+      "outcome": "unknown",
+      "level": null,
+      "certainty": "confirmed",
+      "code": null,
+      "reason": null,
+      "evidence": [
+        {
+          "from": "status",
+          "found": "567"
+        },
+        {
+          "from": "header",
+          "found": "eo-log-uuid"
+        }
+      ]
+    },
+    "technologies": [
+      {
+        "name": "Tencent EdgeOne",
+        "category": "CDN",
+        "version": null,
+        "evidence": [
+          {
+            "from": "header",
+            "found": "eo-log-uuid"
+          }
+        ]
+      }
+    ]
+  }
+}

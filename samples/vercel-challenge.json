@@ -1,0 +1,45 @@
+{
+  "description": "A Vercel Security Checkpoint page. The style, the spinner and the scripts were removed to shorten it.",
+  "origin": "captured",
+  "date": "2026-12-30",
+  "response": {
+    "url": "https://example.com/",
+    "status": 429,
+    "headers": {
+      "content-type": "text/html; charset=utf-8",
+      "server": "Vercel",
+      "x-vercel-id": "[REMOVED]",
+      "x-vercel-mitigated": "challenge"
+    },
+    "body": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"utf-8\"><title>Vercel Security Checkpoint</title></head><body><div id=\"root\" class=\"container\"><main><p id=\"header-text\">We're verifying your browser</p><div id=\"fix-container\" style=\"display: none;\"><a id=\"fix-text\" class=\"fix-text\" href=\"https://vercel.link/security-checkpoint\" target=\"_blank\" rel=\"noopener noreferrer nofollow\">Website owner? Click here to fix</a></div></main><footer><div><p id=\"footer-text\">Vercel Security Checkpoint</p><p class=\"hide-mobile\">|</p><p>[REMOVED]</p></div></footer></div></body></html>"
+  },
+  "expected": {
+    "block": {
+      "vendor": "vercel",
+      "outcome": "browser-check",
+      "level": 2,
+      "certainty": "likely",
+      "code": null,
+      "reason": null,
+      "evidence": [
+        {
+          "from": "header",
+          "found": "x-vercel-mitigated: challenge"
+        }
+      ]
+    },
+    "technologies": [
+      {
+        "name": "Vercel",
+        "category": "Hosting",
+        "version": null,
+        "evidence": [
+          {
+            "from": "header",
+            "found": "x-vercel-id"
+          }
+        ]
+      }
+    ]
+  }
+}

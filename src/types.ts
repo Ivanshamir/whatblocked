@@ -12,7 +12,20 @@ export interface ResponseInput {
   body?: string | undefined;
 }
 
-export type Vendor = 'cloudflare' | 'imperva' | 'aws-waf' | 'fastly';
+export type Vendor =
+  | 'akamai'
+  | 'alibaba-cloud-waf'
+  | 'aws-waf'
+  | 'azure-waf'
+  | 'cloudflare'
+  | 'datadome'
+  | 'edgeone'
+  | 'f5'
+  | 'fastly'
+  | 'human'
+  | 'imperva'
+  | 'kasada'
+  | 'vercel';
 
 export type Outcome =
   'rate-limited' | 'browser-check' | 'captcha' | 'denied' | 'unknown';

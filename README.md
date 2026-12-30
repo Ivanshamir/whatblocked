@@ -99,26 +99,79 @@ The level is our own scale for this one response. It is not a score from the ven
 
 ## Supported vendors
 
-| Vendor     | What is recognised                                             | Certainty   |
-| ---------- | -------------------------------------------------------------- | ----------- |
-| AWS WAF    | Challenge and CAPTCHA, from the `x-amzn-waf-action` header     | `confirmed` |
-| Cloudflare | Challenge, from the `cf-mitigated` header                      | `confirmed` |
-| Cloudflare | Error codes 1005 to 1012, 1015, 1020 and 1106                  | `confirmed` |
-| Cloudflare | Challenge page and "you have been blocked" page, from the body | `likely`    |
-| Fastly     | Challenge page, from the body                                  | `likely`    |
-| Imperva    | Codes 12 and 14 to 18                                          | `confirmed` |
-| Imperva    | A code that Imperva does not document                          | `likely`    |
-| Any other  | Status 429                                                     | `likely`    |
-| Any other  | Status 403                                                     | `possible`  |
+| Vendor             | What is recognised                                             | Certainty   |
+| ------------------ | -------------------------------------------------------------- | ----------- |
+| Akamai             | "Access Denied" page with a reference that starts with 18      | `likely`    |
+| Alibaba Cloud WAF  | Block page                                                     | `likely`    |
+| AWS WAF            | Challenge and CAPTCHA, from the `x-amzn-waf-action` header     | `confirmed` |
+| AWS WAF            | Challenge page and CAPTCHA page, from the body                 | `likely`    |
+| Azure WAF          | "The request is blocked" page                                  | `likely`    |
+| Cloudflare         | Challenge, from the `cf-mitigated` header                      | `confirmed` |
+| Cloudflare         | Error codes 1005 to 1012, 1015, 1020 and 1106                  | `confirmed` |
+| Cloudflare         | Challenge page and "you have been blocked" page, from the body | `likely`    |
+| DataDome           | CAPTCHA page, ban page and Device Check                        | `likely`    |
+| F5                 | "Request Rejected" page                                        | `likely`    |
+| Fastly             | Challenge page, from the body                                  | `likely`    |
+| HUMAN (PerimeterX) | Challenge as JSON                                              | `confirmed` |
+| HUMAN (PerimeterX) | Challenge page                                                 | `likely`    |
+| Imperva            | Codes 12 and 14 to 18                                          | `confirmed` |
+| Imperva            | A code that Imperva does not document                          | `likely`    |
+| Kasada             | Challenge page                                                 | `likely`    |
+| Tencent EdgeOne    | Status 566 and 567, with the `eo-log-uuid` header              | `confirmed` |
+| Vercel             | Challenge and refusal, from the `x-vercel-mitigated` header    | `likely`    |
+| Vercel             | Challenge page, from the body                                  | `likely`    |
+| Any other          | Status 429                                                     | `likely`    |
+| Any other          | Status 403                                                     | `possible`  |
 
-The AWS WAF CAPTCHA has not been tested with a complete real response yet. Its sample uses a page from a public report, with the status and header from the AWS documentation. [Real samples are welcome](CONTRIBUTING.md).
+AWS WAF, Cloudflare, DataDome, F5, Fastly, Imperva and Vercel were tested with real block responses. The rules for the other six vendors come from vendor documentation and public reports, and so do these: the AWS WAF CAPTCHA, the DataDome ban page and Device Check, and the Vercel refusal. [Real samples are welcome](CONTRIBUTING.md).
 
 ## What it cannot tell you
 
 - **`block: null` does not prove that the page is good.** It means there is no evidence of a block.
 - **It sees one response.** The same site can answer the next request differently.
 - **A protection in front of a site did not always block you.** A 403 can come from the site itself. In that case `vendor` is `null`, and the protection is only listed in `technologies`.
+- **It knows the default pages.** A site can show its own page instead. Then only the status or a header can reveal the block.
 - **It does not get you past a block.** It only explains it.
+
+## Why not `is-antibot` or Wappalyzer?
+
+They are good tools, but they answer different questions.
+
+[`is-antibot`](https://github.com/microlinkhq/is-antibot) tells you who blocked you. `whatblocked` also tells you why. This is what they say about the same Cloudflare page:
+
+```js
+// is-antibot
+{
+  detected: true,
+  provider: 'cloudflare',
+  detection: 'html',
+  technique: 'waf'
+}
+
+// whatblocked
+{
+  vendor: 'cloudflare',
+  outcome: 'rate-limited',
+  level: 1,
+  certainty: 'confirmed',
+  code: '1015',
+  reason: 'rate',
+  evidence: [{ from: 'body', found: 'error_code=1015' }]
+}
+```
+
+|                       | `whatblocked`                                 | `is-antibot` 2.14                                        |
+| --------------------- | --------------------------------------------- | -------------------------------------------------------- |
+| Supported vendors     | 13 bot protections                            | More than 50: bot protections, CAPTCHAs and single sites |
+| Kind of block         | Rate limit, browser check, CAPTCHA or refusal | `waf`, `captcha`, `javascript` or `cookie`               |
+| Error code and reason | For Cloudflare and Imperva                    | No                                                       |
+| How certain it is     | `confirmed`, `likely` or `possible`           | No                                                       |
+| Evidence              | Each signal, such as `error_code=1015`        | The type of signal, such as `html`                       |
+| Dependencies          | None                                          | 3, plus their own                                        |
+
+Use `whatblocked` to decide what to do next, for example to slow down or to ask for access. Use `is-antibot` if you need a vendor, a CAPTCHA widget or a site that we do not support.
+
+Wappalyzer tells you what a site is built with, not why a request failed. The original project went private in 2023. [Its open-source continuation](https://github.com/enthec/webappanalyzer) uses the GPL-3.0 licence, while `whatblocked` uses MIT.
 
 ## Privacy
 

@@ -1,0 +1,47 @@
+{
+  "description": "A request that Alibaba Cloud WAF refused. The page comes from a public report and was shortened.",
+  "origin": "synthetic",
+  "date": "2026-12-30",
+  "response": {
+    "url": "https://example.com/",
+    "status": 405,
+    "headers": {
+      "content-type": "text/html; charset=utf-8",
+      "set-cookie": ["acw_tc=[REMOVED]"]
+    },
+    "body": "<!doctypehtml><html lang=\"zh-cn\"><meta charset=\"utf-8\"><title>405</title><style>.header .message{background:url(https://errors.aliyun.com/images/example.png) no-repeat}</style><body><div class=\"header\"><div class=\"message\"><div id=\"block_message\"></div><div><span id=\"block_traceid_tips\"></span><strong id=\"traceid\"></strong></div></div></div><textarea id=\"renderData\" style=\"display:none\">{\"traceid\":\"[REMOVED]\",\"lang\":\"en\"}</textarea>"
+  },
+  "expected": {
+    "block": {
+      "vendor": "alibaba-cloud-waf",
+      "outcome": "denied",
+      "level": 4,
+      "certainty": "likely",
+      "code": null,
+      "reason": null,
+      "evidence": [
+        {
+          "from": "body",
+          "found": "<div id=\"block_message\">"
+        },
+        {
+          "from": "body",
+          "found": "errors.aliyun.com/images/"
+        }
+      ]
+    },
+    "technologies": [
+      {
+        "name": "Alibaba Cloud WAF",
+        "category": "WAF",
+        "version": null,
+        "evidence": [
+          {
+            "from": "cookie",
+            "found": "acw_tc"
+          }
+        ]
+      }
+    ]
+  }
+}

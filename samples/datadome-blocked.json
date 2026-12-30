@@ -1,0 +1,53 @@
+{
+  "description": "A DataDome page for a banned visitor. It is the CAPTCHA page with the type that public reports show for a ban.",
+  "origin": "synthetic",
+  "date": "2026-12-30",
+  "response": {
+    "url": "https://example.com/",
+    "status": 403,
+    "headers": {
+      "content-type": "text/html;charset=utf-8",
+      "server": "nginx",
+      "x-datadome": "protected",
+      "set-cookie": ["datadome=[REMOVED]"]
+    },
+    "body": "<html lang=\"en\"><head><title>example.com</title></head><body style=\"margin:0\"><p id=\"cmsg\">Please enable JS and disable any ad blocker</p><script data-cfasync=\"false\">var dd={'rt':'c','cid':'[REMOVED]','hsh':'[REMOVED]','t':'bv','s':0,'e':'[REMOVED]','host':'geo.captcha-delivery.com','cookie':'[REMOVED]'}</script><script data-cfasync=\"false\" src=\"https://ct.captcha-delivery.com/c.js\"></script></body></html>"
+  },
+  "expected": {
+    "block": {
+      "vendor": "datadome",
+      "outcome": "denied",
+      "level": 4,
+      "certainty": "likely",
+      "code": null,
+      "reason": null,
+      "evidence": [
+        {
+          "from": "body",
+          "found": "ct.captcha-delivery.com/c.js"
+        },
+        {
+          "from": "body",
+          "found": "'t':'bv'"
+        }
+      ]
+    },
+    "technologies": [
+      {
+        "name": "DataDome",
+        "category": "Bot management",
+        "version": null,
+        "evidence": [
+          {
+            "from": "header",
+            "found": "x-datadome"
+          },
+          {
+            "from": "cookie",
+            "found": "datadome"
+          }
+        ]
+      }
+    ]
+  }
+}

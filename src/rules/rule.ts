@@ -10,7 +10,7 @@ export interface VendorRules {
 
 interface RuleOrigin {
   id: string;
-  /** A page of the vendor's documentation, or "observed". */
+  /** A page or public code of the vendor, or "observed". */
   source: string;
   checkedOn: string;
 }
@@ -55,7 +55,17 @@ export interface PageLayout {
 }
 
 export type Signal =
-  HeaderSignal | CookieSignal | BodyTextSignal | BodyPatternSignal;
+  | StatusSignal
+  | HeaderSignal
+  | CookieSignal
+  | BodyTextSignal
+  | BodyPatternSignal;
+
+/** Only for a status that the vendor reserves for its own blocks. */
+export interface StatusSignal {
+  from: 'status';
+  status: number;
+}
 
 export interface HeaderSignal {
   from: 'header';

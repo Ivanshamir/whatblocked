@@ -29,7 +29,7 @@ npm run check:package
 Every rule needs a `source` and a `checkedOn` date. The source is one of these:
 
 - a page of the vendor's own documentation
-- `observed`, when you saw the signal yourself in a real response
+- `observed`, when you saw the signal in a real response. If it comes from a public report and not from your own request, say so in a comment
 
 Do not copy, convert or reword rules from another tool, even if its licence looks compatible. This includes Wappalyzer and its forks, `simple-wappalyzer`, the technology templates of `nuclei-templates`, and `scrapfly/Antibot-Detector`.
 
