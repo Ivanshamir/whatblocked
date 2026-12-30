@@ -1,0 +1,45 @@
+{
+  "description": "A request that the Vercel Firewall refused. The page and the header come from a public report.",
+  "origin": "synthetic",
+  "date": "2026-12-30",
+  "response": {
+    "url": "https://example.com/",
+    "status": 403,
+    "headers": {
+      "content-type": "text/html; charset=utf-8",
+      "server": "Vercel",
+      "x-vercel-id": "[REMOVED]",
+      "x-vercel-mitigated": "deny"
+    },
+    "body": "<!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <title>403: Forbidden</title>\n  </head>\n  <body>\n    <main>\n      <section class=\"error-page\" aria-labelledby=\"error-title\">\n        <h1 id=\"error-title\">This request was blocked</h1>\n        <p>403 Forbidden</p>\n        <p>[REMOVED]</p>\n      </section>\n    </main>\n  </body>\n</html>\n"
+  },
+  "expected": {
+    "block": {
+      "vendor": "vercel",
+      "outcome": "denied",
+      "level": 4,
+      "certainty": "likely",
+      "code": null,
+      "reason": null,
+      "evidence": [
+        {
+          "from": "header",
+          "found": "x-vercel-mitigated: deny"
+        }
+      ]
+    },
+    "technologies": [
+      {
+        "name": "Vercel",
+        "category": "Hosting",
+        "version": null,
+        "evidence": [
+          {
+            "from": "header",
+            "found": "x-vercel-id"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -96,6 +96,11 @@ function matchSignal(
   signal: Signal,
   response: NormalizedResponse,
 ): Evidence | null {
+  if (signal.from === 'status') {
+    return response.status === signal.status
+      ? { from: 'status', found: String(signal.status) }
+      : null;
+  }
   if (signal.from === 'header') return matchHeader(signal, response);
   if (signal.from === 'cookie') return matchCookie(signal, response);
 

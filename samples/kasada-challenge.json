@@ -1,0 +1,47 @@
+{
+  "description": "A Kasada challenge page, built from a public report. The status is 429, although it is not a rate limit.",
+  "origin": "synthetic",
+  "date": "2026-12-30",
+  "response": {
+    "url": "https://example.com/",
+    "status": 429,
+    "headers": {
+      "content-type": "text/html",
+      "x-kpsdk-ct": "[REMOVED]"
+    },
+    "body": "<!DOCTYPE html><html><head></head><body><script>window.KPSDK={};KPSDK.now=typeof performance!=='undefined'&&performance.now?performance.now.bind(performance):Date.now.bind(Date);KPSDK.start=KPSDK.now();</script><script src=\"/[REMOVED]/[REMOVED]/ips.js?KP_UIDz=[REMOVED]&amp;x-kpsdk-im=[REMOVED]\"></script></body></html>"
+  },
+  "expected": {
+    "block": {
+      "vendor": "kasada",
+      "outcome": "browser-check",
+      "level": 2,
+      "certainty": "likely",
+      "code": null,
+      "reason": null,
+      "evidence": [
+        {
+          "from": "body",
+          "found": "window.KPSDK={}"
+        },
+        {
+          "from": "body",
+          "found": "ips.js"
+        }
+      ]
+    },
+    "technologies": [
+      {
+        "name": "Kasada",
+        "category": "Bot management",
+        "version": null,
+        "evidence": [
+          {
+            "from": "header",
+            "found": "x-kpsdk-ct"
+          }
+        ]
+      }
+    ]
+  }
+}

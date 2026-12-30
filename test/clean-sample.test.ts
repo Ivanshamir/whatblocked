@@ -143,3 +143,72 @@ test('removes the token and the site ID from an AWS WAF page', () => {
     ].join('\n'),
   );
 });
+
+test('removes the tokens of a DataDome page', () => {
+  assert.equal(
+    cleanText(
+      "var dd={'rt':'c','cid':'AHrl==','hsh':'9D46','t':'fe','s':39492,'e':'191b','cookie':'Gs~x_1'}",
+      'site.test',
+    ),
+    "var dd={'rt':'c','cid':'[REMOVED]','hsh':'[REMOVED]','t':'fe','s':0,'e':'[REMOVED]','cookie':'[REMOVED]'}",
+  );
+});
+
+test('removes the reference and the site name of an Akamai page', () => {
+  assert.equal(
+    cleanText(
+      '"http&#58;&#47;&#47;my&#45;site&#46;test&#47;" Reference&#32;&#35;18&#46;1cc35068&#46;1798562125&#46;55d673d8',
+      'my-site.test',
+    ),
+    '"http&#58;&#47;&#47;example.com&#47;" Reference&#32;&#35;18&#46;[REMOVED]',
+  );
+  assert.equal(
+    cleanText('Reference #18.1cc35068.1798562125.55d673d8', 'site.test'),
+    'Reference #18.[REMOVED]',
+  );
+});
+
+test('removes the references of an Azure page', () => {
+  assert.equal(
+    cleanText(
+      'Ref A: 2A5E6C6E Ref B: MWH011020807023 Ref C: 2026-07-17T04:25:34Z',
+      'site.test',
+    ),
+    'Ref A: [REMOVED] Ref B: [REMOVED] Ref C: [REMOVED]',
+  );
+});
+
+test('removes the request ID of a Vercel page, with its region', () => {
+  assert.equal(
+    cleanText('<p>syd1::8kc7t-1793928390974-3ef8b53911f7</p>', 'site.test'),
+    '<p>[REMOVED]</p>',
+  );
+});
+
+test('keeps the headers that show a vendor, without their private values', () => {
+  const { headers } = cleanResponse({
+    url: 'https://site.test/',
+    status: 403,
+    headers: {
+      'akamai-grn': '0.05313217.1567801841.1457a3',
+      'eo-log-uuid': '4105283880544427145',
+      'x-azure-ref': '20261230T104152Z-1866bd746bd8js8b',
+      'x-datadome': 'protected',
+      'x-datadome-cid': 'AHrlqAAAAAMAkNMa',
+      'x-kpsdk-ct': '07Eg0DYigJa6',
+      'x-vercel-id': 'syd1::8kc7t-1793928390974-3ef8b53911f7',
+      'x-vercel-mitigated': 'deny',
+    },
+    body: '',
+  });
+
+  assert.deepEqual(headers, {
+    'akamai-grn': '[REMOVED]',
+    'eo-log-uuid': '[REMOVED]',
+    'x-azure-ref': '[REMOVED]',
+    'x-datadome': 'protected',
+    'x-kpsdk-ct': '[REMOVED]',
+    'x-vercel-id': '[REMOVED]',
+    'x-vercel-mitigated': 'deny',
+  });
+});

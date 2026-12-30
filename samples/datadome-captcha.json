@@ -1,0 +1,49 @@
+{
+  "description": "A DataDome CAPTCHA page. The style was removed to shorten it.",
+  "origin": "captured",
+  "date": "2026-12-30",
+  "response": {
+    "url": "https://example.com/",
+    "status": 403,
+    "headers": {
+      "content-type": "text/html;charset=utf-8",
+      "server": "nginx",
+      "x-datadome": "protected",
+      "set-cookie": ["datadome=[REMOVED]"]
+    },
+    "body": "<html lang=\"en\"><head><title>example.com</title></head><body style=\"margin:0\"><p id=\"cmsg\">Please enable JS and disable any ad blocker</p><script data-cfasync=\"false\">var dd={'rt':'c','cid':'[REMOVED]','hsh':'[REMOVED]','t':'fe','rr':'','qp':'','s':0,'e':'[REMOVED]','host':'geo.captcha-delivery.com','cookie':'[REMOVED]'}</script><script data-cfasync=\"false\" src=\"https://ct.captcha-delivery.com/c.js\"></script></body></html>"
+  },
+  "expected": {
+    "block": {
+      "vendor": "datadome",
+      "outcome": "captcha",
+      "level": 3,
+      "certainty": "likely",
+      "code": null,
+      "reason": null,
+      "evidence": [
+        {
+          "from": "body",
+          "found": "ct.captcha-delivery.com/c.js"
+        }
+      ]
+    },
+    "technologies": [
+      {
+        "name": "DataDome",
+        "category": "Bot management",
+        "version": null,
+        "evidence": [
+          {
+            "from": "header",
+            "found": "x-datadome"
+          },
+          {
+            "from": "cookie",
+            "found": "datadome"
+          }
+        ]
+      }
+    ]
+  }
+}

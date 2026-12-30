@@ -1,0 +1,47 @@
+{
+  "description": "A request that Azure WAF refused. The page comes from public reports, and the message is in the Azure documentation.",
+  "origin": "synthetic",
+  "date": "2026-12-30",
+  "response": {
+    "url": "https://example.com/",
+    "status": 403,
+    "headers": {
+      "content-type": "text/html",
+      "x-azure-ref": "[REMOVED]"
+    },
+    "body": "<!DOCTYPE html PUBLIC '-//W3C//DTD XHTML 1.0 Transitional//EN' 'http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd'><html xmlns='http://www.w3.org/1999/xhtml'><head><meta content='text/html; charset=utf-8' http-equiv='content-type'/><title>Microsoft</title></head><body><div id='content'><div id='message'><h2>The request is blocked.</h2></div><div id='errorref'><span>Ref A: [REMOVED] Ref B: [REMOVED] Ref C: [REMOVED]</span></div></div></body></html>"
+  },
+  "expected": {
+    "block": {
+      "vendor": "azure-waf",
+      "outcome": "denied",
+      "level": 4,
+      "certainty": "likely",
+      "code": null,
+      "reason": null,
+      "evidence": [
+        {
+          "from": "body",
+          "found": "<h2>The request is blocked.</h2>"
+        },
+        {
+          "from": "body",
+          "found": "<div id='errorref'>"
+        }
+      ]
+    },
+    "technologies": [
+      {
+        "name": "Azure Front Door",
+        "category": "CDN",
+        "version": null,
+        "evidence": [
+          {
+            "from": "header",
+            "found": "x-azure-ref"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "description": "The JSON that DataDome sends to an app or a script for a Device Check. It comes from a public report.",
+  "origin": "synthetic",
+  "date": "2026-12-30",
+  "response": {
+    "url": "https://example.com/",
+    "status": 403,
+    "headers": {
+      "content-type": "application/json",
+      "server": "nginx",
+      "x-datadome": "protected",
+      "set-cookie": ["datadome=[REMOVED]"]
+    },
+    "body": "{\"url\":\"https://geo.captcha-delivery.com/interstitial/?initialCid=[REMOVED]&cid=[REMOVED]&referer=[REMOVED]&hash=[REMOVED]&t=[REMOVED]&s=[REMOVED]&e=[REMOVED]&b=[REMOVED]\"}"
+  },
+  "expected": {
+    "block": {
+      "vendor": "datadome",
+      "outcome": "browser-check",
+      "level": 2,
+      "certainty": "likely",
+      "code": null,
+      "reason": null,
+      "evidence": [
+        {
+          "from": "body",
+          "found": "geo.captcha-delivery.com/interstitial/"
+        }
+      ]
+    },
+    "technologies": [
+      {
+        "name": "DataDome",
+        "category": "Bot management",
+        "version": null,
+        "evidence": [
+          {
+            "from": "header",
+            "found": "x-datadome"
+          },
+          {
+            "from": "cookie",
+            "found": "datadome"
+          }
+        ]
+      }
+    ]
+  }
+}

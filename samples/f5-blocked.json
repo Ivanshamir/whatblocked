@@ -1,0 +1,47 @@
+{
+  "description": "A request that F5 refused. The status is 200, although the page is a block.",
+  "origin": "captured",
+  "date": "2026-12-30",
+  "response": {
+    "url": "https://example.com/",
+    "status": 200,
+    "headers": {
+      "content-type": "text/html; charset=UTF-8",
+      "server": "volt-adc"
+    },
+    "body": "<html><head><title>Request Rejected</title></head>\n<body>The requested URL was rejected. Please consult with your administrator.<br/><br/>\nYour support ID is [REMOVED]<br/><br/><a href='javascript:history.back();'>[Go Back]</a></body></html>\n"
+  },
+  "expected": {
+    "block": {
+      "vendor": "f5",
+      "outcome": "denied",
+      "level": 4,
+      "certainty": "likely",
+      "code": null,
+      "reason": null,
+      "evidence": [
+        {
+          "from": "body",
+          "found": "<title>Request Rejected</title>"
+        },
+        {
+          "from": "body",
+          "found": "<body>The requested URL was rejected."
+        }
+      ]
+    },
+    "technologies": [
+      {
+        "name": "F5 Distributed Cloud",
+        "category": "WAF",
+        "version": null,
+        "evidence": [
+          {
+            "from": "header",
+            "found": "server: volt-adc"
+          }
+        ]
+      }
+    ]
+  }
+}

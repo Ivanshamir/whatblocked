@@ -8,10 +8,15 @@
     "waf",
     "captcha",
     "rate-limit",
-    "cloudflare",
-    "imperva",
+    "akamai",
     "aws-waf",
-    "fastly"
+    "cloudflare",
+    "datadome",
+    "fastly",
+    "imperva",
+    "kasada",
+    "perimeterx",
+    "vercel"
   ],
   "homepage": "https://github.com/Ivanshamir/whatblocked#readme",
   "bugs": "https://github.com/Ivanshamir/whatblocked/issues",

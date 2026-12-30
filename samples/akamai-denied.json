@@ -1,0 +1,47 @@
+{
+  "description": "A request that Akamai refused. The page comes from public reports. Akamai writes most punctuation as character codes.",
+  "origin": "synthetic",
+  "date": "2026-12-30",
+  "response": {
+    "url": "https://example.com/",
+    "status": 403,
+    "headers": {
+      "content-type": "text/html",
+      "akamai-grn": "[REMOVED]"
+    },
+    "body": "<HTML><HEAD>\n<TITLE>Access Denied</TITLE>\n</HEAD><BODY>\n<H1>Access Denied</H1>\n \nYou don't have permission to access \"http&#58;&#47;&#47;example.com&#47;\" on this server.<P>\nReference&#32;&#35;18&#46;[REMOVED]\n<P>https&#58;&#47;&#47;errors&#46;edgesuite&#46;net&#47;18&#46;[REMOVED]</P>\n</BODY>\n</HTML>\n"
+  },
+  "expected": {
+    "block": {
+      "vendor": "akamai",
+      "outcome": "denied",
+      "level": 4,
+      "certainty": "likely",
+      "code": null,
+      "reason": null,
+      "evidence": [
+        {
+          "from": "body",
+          "found": "<TITLE>Access Denied</TITLE>"
+        },
+        {
+          "from": "body",
+          "found": "Reference #18"
+        }
+      ]
+    },
+    "technologies": [
+      {
+        "name": "Akamai",
+        "category": "CDN",
+        "version": null,
+        "evidence": [
+          {
+            "from": "header",
+            "found": "akamai-grn"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "description": "A HUMAN (PerimeterX) challenge page, built from the template in HUMAN's own open-source code.",
+  "origin": "synthetic",
+  "date": "2026-12-30",
+  "response": {
+    "url": "https://example.com/",
+    "status": 403,
+    "headers": {
+      "content-type": "text/html; charset=utf-8",
+      "set-cookie": ["_pxhd=[REMOVED]"]
+    },
+    "body": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"utf-8\">\n    <meta name=\"description\" content=\"px-captcha\">\n    <title>Access to this page has been denied</title>\n</head>\n<body>\n<script>\n    window._pxVid = '';\n    window._pxUuid = '[REMOVED]';\n    window._pxAppId = '[REMOVED]';\n    window._pxHostUrl = '/[REMOVED]/xhr';\n    var pxCaptchaSrc = '/[REMOVED]/captcha/captcha.js?a=[REMOVED]';\n</script>\n</body>\n</html>\n"
+  },
+  "expected": {
+    "block": {
+      "vendor": "human",
+      "outcome": "captcha",
+      "level": 3,
+      "certainty": "likely",
+      "code": null,
+      "reason": null,
+      "evidence": [
+        {
+          "from": "body",
+          "found": "<meta name=\"description\" content=\"px-captcha\">"
+        },
+        {
+          "from": "body",
+          "found": "window._pxAppId"
+        }
+      ]
+    },
+    "technologies": [
+      {
+        "name": "HUMAN",
+        "category": "Bot management",
+        "version": null,
+        "evidence": [
+          {
+            "from": "cookie",
+            "found": "_pxhd"
+          }
+        ]
+      }
+    ]
+  }
+}
