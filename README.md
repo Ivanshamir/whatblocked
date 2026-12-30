@@ -111,7 +111,7 @@ The level is our own scale for this one response. It is not a score from the ven
 | Any other  | Status 429                                                     | `likely`    |
 | Any other  | Status 403                                                     | `possible`  |
 
-Some pages have only been tested with made-up samples so far: the Cloudflare challenge page and "you have been blocked" page, the AWS WAF CAPTCHA and the Fastly challenge. [Real samples are welcome](CONTRIBUTING.md).
+The AWS WAF CAPTCHA has not been tested with a complete real response yet. Its sample uses a page from a public report, with the status and header from the AWS documentation. [Real samples are welcome](CONTRIBUTING.md).
 
 ## What it cannot tell you
 

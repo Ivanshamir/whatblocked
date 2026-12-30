@@ -1,7 +1,7 @@
 {
-  "description": "Cloudflare challenge page",
-  "origin": "synthetic",
-  "date": "2026-12-28",
+  "description": "Cloudflare challenge page, shortened",
+  "origin": "captured",
+  "date": "2026-12-30",
   "response": {
     "url": "https://example.com/",
     "status": 403,
@@ -11,7 +11,7 @@
       "content-type": "text/html; charset=UTF-8",
       "server": "cloudflare"
     },
-    "body": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title></head><body><script>(function(){window._cf_chl_opt={cType:'managed',cZone:'example.com'};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/h/b/orchestrate/chl_page/v1';document.getElementsByTagName('head')[0].appendChild(a);}());</script></body></html>"
+    "body": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta name=\"robots\" content=\"noindex,nofollow\"><meta http-equiv=\"refresh\" content=\"360\"></head><body><div class=\"main-wrapper\" role=\"main\"><div class=\"main-content\"><noscript><div class=\"h2\"><span id=\"challenge-error-text\">Enable JavaScript and cookies to continue</span></div></noscript></div></div><script nonce=\"[REMOVED]\">(function(){window._cf_chl_opt = {cFPWv: 'g',cH: '[REMOVED]',cITimeS: '[REMOVED]',cN: '[REMOVED]',cRay: '[REMOVED]',cTplC:0,cTplO:0,cTplV:5,cType: 'managed',cUPMDTk:\"/?__cf_chl_tk=[REMOVED]\",cvId: '3',cZone: 'www.example.com',fa:\"/?__cf_chl_f_tk=[REMOVED]\",md: '[REMOVED]',mdrd: '[REMOVED]',};var a = document.createElement('script');a.nonce = '[REMOVED]';a.src = '/cdn-cgi/challenge-platform/h/g/orchestrate/chl_page/v1?ray=[REMOVED]';document.getElementsByTagName('head')[0].appendChild(a);}());</script></body></html>"
   },
   "expected": {
     "block": {
