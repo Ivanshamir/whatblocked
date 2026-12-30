@@ -1,7 +1,7 @@
 {
-  "description": "AWS WAF CAPTCHA with its documented status and header",
+  "description": "AWS WAF CAPTCHA page from a public report, shortened, with the documented status and header",
   "origin": "synthetic",
-  "date": "2026-12-28",
+  "date": "2026-12-30",
   "response": {
     "url": "https://example.com/",
     "status": 405,
@@ -9,7 +9,7 @@
       "content-type": "text/html",
       "x-amzn-waf-action": "captcha"
     },
-    "body": "<!doctype html><html lang=\"en\"><head><title>Example</title></head><body><div id=\"captcha\"></div></body></html>"
+    "body": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <title>Human Verification</title>\n    <script type=\"text/javascript\">\n    window.awsWafCookieDomainList = [];\n    window.gokuProps = {\n\"key\":\"[REMOVED]\",\n          \"iv\":\"[REMOVED]\",\n          \"context\":\"[REMOVED]\"\n};\n    </script>\n    <script src=\"https://[REMOVED].token.awswaf.com/[REMOVED]/challenge.js\"></script>\n    <script src=\"https://[REMOVED].captcha.awswaf.com/[REMOVED]/captcha.js\"></script>\n</head>\n<body>\n    <div id=\"captcha-container\"></div>\n    <script type=\"text/javascript\">\n        AwsWafIntegration.saveReferrer();\n        window.addEventListener(\"load\", function() {\n          const container = document.querySelector(\"#captcha-container\");\n          CaptchaScript.renderCaptcha(container, async (voucher) => {\n              await ChallengeScript.submitCaptcha(voucher);\n              window.location.reload(true);\n          }\n      );\n    });\n    </script>\n    <noscript>\n        <h1>JavaScript is disabled</h1>\n        In order to continue, you need to verify that you're not a robot by solving a CAPTCHA puzzle.\n         The CAPTCHA puzzle requires JavaScript. Enable JavaScript and then reload the page.\n    </noscript>\n</body>\n</html>"
   },
   "expected": {
     "block": {

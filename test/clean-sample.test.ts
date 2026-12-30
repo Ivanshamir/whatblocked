@@ -131,6 +131,7 @@ test('removes the token and the site ID from an AWS WAF page', () => {
   const page = [
     'window.gokuProps = {"key":"AQID/ab+cd==", "iv":"CgAGRjPH", "context":"h5+u/E="};',
     '<script src="https://0a1b2c3d4e5f.6a7b8c9d.us-east-1.token.awswaf.com/0a1b2c3d4e5f/1a2b3c4d5e6f/challenge.js"></script>',
+    '<script src="https://0a1b2c3d4e5f.6a7b8c9d.us-east-1.captcha.awswaf.com/0a1b2c3d4e5f/1a2b3c4d5e6f/captcha.js"></script>',
   ].join('\n');
 
   assert.equal(
@@ -138,6 +139,7 @@ test('removes the token and the site ID from an AWS WAF page', () => {
     [
       'window.gokuProps = {"key":"[REMOVED]", "iv":"[REMOVED]", "context":"[REMOVED]"};',
       '<script src="https://[REMOVED].token.awswaf.com/[REMOVED]/challenge.js"></script>',
+      '<script src="https://[REMOVED].captcha.awswaf.com/[REMOVED]/captcha.js"></script>',
     ].join('\n'),
   );
 });
