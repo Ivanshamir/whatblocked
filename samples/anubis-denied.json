@@ -1,14 +1,15 @@
 {
-  "description": "A request that Anubis refused, built from the project's page template. Anubis sends status 200 by default.",
-  "origin": "synthetic",
-  "date": "2026-12-30",
+  "description": "A request that our own copy of Anubis 1.29.1 refused, without its styles. The code is replaced with a short example. Anubis sends status 200 by default.",
+  "origin": "captured",
+  "date": "2026-12-31",
   "response": {
     "url": "https://example.com/",
     "status": 200,
     "headers": {
-      "content-type": "text/html"
+      "content-type": "text/html; charset=utf-8",
+      "set-cookie": ["techaro.lol-anubis-auth=[REMOVED]"]
     },
-    "body": "<!doctype html><html lang=\"en\"><head><title>Oh noes!</title><meta name=\"robots\" content=\"noindex,nofollow\"><script id=\"anubis_version\" type=\"application/json\">\"devel\"\n</script><script id=\"anubis_challenge\" type=\"application/json\">null\n</script></head><body id=\"top\"><main><h1 id=\"title\" class=\"centered-div\">Oh noes!</h1><div class=\"centered-div\"><img id=\"image\" alt=\"Sad Anubis\" style=\"width:100%;max-width:256px;\" src=\"/.within.website/x/cmd/anubis/static/img/reject.webp?cacheBuster=[REMOVED]\"><p>Access Denied: error code [REMOVED].</p></div></main></body></html>"
+    "body": "<!doctype html><html lang=\"en\"><head><title>Oh noes!</title><meta name=\"robots\" content=\"noindex,nofollow\"><script id=\"anubis_version\" type=\"application/json\">\"v1.29.1\"\n</script><script id=\"anubis_challenge\" type=\"application/json\">null\n</script></head><body id=\"top\"><main><h1 id=\"title\" class=\"centered-div\">Oh noes!</h1><div class=\"centered-div\"><img id=\"image\" alt=\"Sad Anubis\" style=\"width:100%;max-width:256px;\" src=\"/.within.website/x/cmd/anubis/static/img/reject.webp?cacheBuster=[REMOVED]\"><p>Access Denied: error code 0123abcd.</p><p><a href=\"/\">Go home</a></p></div></main></body></html>"
   },
   "expected": {
     "block": {
@@ -25,10 +26,22 @@
         },
         {
           "from": "body",
-          "found": "<p>Access Denied: error code "
+          "found": "error code"
         }
       ]
     },
-    "technologies": []
+    "technologies": [
+      {
+        "name": "Anubis",
+        "category": "Bot management",
+        "version": null,
+        "evidence": [
+          {
+            "from": "cookie",
+            "found": "techaro.lol-anubis"
+          }
+        ]
+      }
+    ]
   }
 }
