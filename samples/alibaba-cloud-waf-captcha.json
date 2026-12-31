@@ -1,0 +1,51 @@
+{
+  "description": "Alibaba Cloud WAF slider CAPTCHA. The status is 200, although the page is a block. The page was put together from public reports and shortened.",
+  "origin": "synthetic",
+  "date": "2026-12-31",
+  "response": {
+    "url": "https://example.com/",
+    "status": 200,
+    "headers": {
+      "content-type": "text/html; charset=utf-8",
+      "set-cookie": ["acw_tc=[REMOVED]"]
+    },
+    "body": "<!doctypehtml><meta charset=\"UTF-8\"><meta name=\"aliyun_waf_aa\"content=\"[REMOVED]\"><meta name=\"aliyun_waf_bb\"content=\"[REMOVED]\"><title></title><meta name=\"viewport\"content=\"width=device-width,initial-scale=1\"><script>window._waf_is_mobile=!1;en_tips={tips_title:\"Access Verification\",tips_message:\"For better experience, please slide to complete the verification process before accessing the web page.\"};i.src=\"//o.alicdn.com/captcha-frontend/aliyunCaptcha/AliyunCaptcha.js\"</script><textarea id=\"renderData\" style=\"display:none\">var requestInfo = {\"token\":\"[REMOVED]\",\"traceid\":\"[REMOVED]\"};</textarea>"
+  },
+  "expected": {
+    "block": {
+      "vendor": "alibaba-cloud-waf",
+      "outcome": "captcha",
+      "level": 3,
+      "certainty": "likely",
+      "code": null,
+      "reason": null,
+      "evidence": [
+        {
+          "from": "body",
+          "found": "<title></title>"
+        },
+        {
+          "from": "body",
+          "found": "window._waf_is_mobile="
+        },
+        {
+          "from": "body",
+          "found": "AliyunCaptcha.js"
+        }
+      ]
+    },
+    "technologies": [
+      {
+        "name": "Alibaba Cloud WAF",
+        "category": "WAF",
+        "version": null,
+        "evidence": [
+          {
+            "from": "cookie",
+            "found": "acw_tc"
+          }
+        ]
+      }
+    ]
+  }
+}

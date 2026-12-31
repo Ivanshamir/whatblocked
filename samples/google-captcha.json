@@ -1,0 +1,34 @@
+{
+  "description": "Google's \"unusual traffic\" page with a CAPTCHA. The page comes from public reports and was shortened.",
+  "origin": "synthetic",
+  "date": "2026-12-31",
+  "response": {
+    "url": "https://example.com/",
+    "status": 429,
+    "headers": {
+      "content-type": "text/html"
+    },
+    "body": "<html DIR=\"LTR\"> <head><meta http-equiv=\"content-type\" content=\"text/html; charset=utf-8\"><title>https://example.com/</title></head> <body onload=\"e=document.getElementById('captcha');if(e){e.focus();} if(solveSimpleChallenge) {solveSimpleChallenge(0,0);}\"> <div> <form id=\"captcha-form\" action=\"index\" method=\"post\"> <noscript> In order to continue, please enable javascript on your web browser. </noscript> <script src=\"https://www.google.com/recaptcha/enterprise.js\" async defer></script> <div id=\"recaptcha\" class=\"g-recaptcha\" data-sitekey=\"[REMOVED]\" data-callback=\"submitCallback\" data-s=\"[REMOVED]\"></div> <input type='hidden' name='q' value='[REMOVED]'><input type=\"hidden\" name=\"continue\" value=\"https://example.com/\"> </form> <b>About this page</b> Our systems have detected unusual traffic from your computer network. This page checks to see if it's really you sending the requests, and not a robot. <div> IP address: 192.0.2.1<br>URL: https://example.com/ </div></div> </body> </html>"
+  },
+  "expected": {
+    "block": {
+      "vendor": "google",
+      "outcome": "captcha",
+      "level": 3,
+      "certainty": "likely",
+      "code": null,
+      "reason": null,
+      "evidence": [
+        {
+          "from": "body",
+          "found": "<form id=\"captcha-form\" action=\"index\" method=\"post\">"
+        },
+        {
+          "from": "body",
+          "found": "solveSimpleChallenge("
+        }
+      ]
+    },
+    "technologies": []
+  }
+}
