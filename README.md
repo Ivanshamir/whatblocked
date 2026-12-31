@@ -10,6 +10,16 @@ Find out which bot protection blocked your request, how hard the block is, and w
 
 > This is an early version. The API can still change before 1.0.
 
+## Why?
+
+Your request works today. Tomorrow the same code gets a 403, a CAPTCHA, or a page with status 200 and none of the data you need.
+
+Often nobody told you about the change. A site can change its bot protection at any time, and vendors update it too. Cloudflare, for example, [retrains its bot detection frequently instead of on a fixed schedule](https://developers.cloudflare.com/bots/concepts/bot-score/).
+
+A status code does not explain this. `whatblocked` tells you which protection answered, what kind of block it is and what the evidence is. Then you can decide what to do, for example slow down, use the site's API or ask for access. If you save the result of each request, you can also see when the protection changed.
+
+Block pages change as well. That is why every rule here records its source and the date we checked it. If a page is no longer recognised, [send us a sample](CONTRIBUTING.md).
+
 ## Install
 
 ```sh
