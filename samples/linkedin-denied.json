@@ -1,0 +1,35 @@
+{
+  "description": "A request that LinkedIn refused with its own status, 999. The page comes from public reports.",
+  "origin": "synthetic",
+  "date": "2026-12-30",
+  "response": {
+    "url": "https://example.com/",
+    "status": 999,
+    "headers": {
+      "content-type": "text/html",
+      "x-li-pop": "[REMOVED]"
+    },
+    "body": "<html><head>\n<script type=\"text/javascript\">\nwindow.onload = function() {\n  // Parse the tracking code from cookies.\n  var trk = \"bf\";\n  var domain = \"www.linkedin.com\";\n  window.location.href = \"https://\" + domain + \"/authwall?trk=[REMOVED]\" + trk;\n}\n</script>\n</head></html>\n"
+  },
+  "expected": {
+    "block": {
+      "vendor": "linkedin",
+      "outcome": "denied",
+      "level": 4,
+      "certainty": "likely",
+      "code": null,
+      "reason": null,
+      "evidence": [
+        {
+          "from": "status",
+          "found": "999"
+        },
+        {
+          "from": "header",
+          "found": "x-li-pop"
+        }
+      ]
+    },
+    "technologies": []
+  }
+}

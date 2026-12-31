@@ -66,12 +66,12 @@ If nothing shows a block, `block` is `null`.
 
 Every field is optional, but more input gives a better answer.
 
-| Field     | Type                             | Notes                                                                            |
-| --------- | -------------------------------- | -------------------------------------------------------------------------------- |
-| `status`  | number                           | The HTTP status code                                                             |
-| `headers` | `Headers`, `Map` or plain object | Names can be in upper or lower case                                              |
-| `body`    | string                           | Pass text, not a stream or a `Buffer`. Only the first 65,536 characters are read |
-| `url`     | string                           | Accepted, but not used yet                                                       |
+| Field     | Type                             | Notes                                                                                               |
+| --------- | -------------------------------- | --------------------------------------------------------------------------------------------------- |
+| `status`  | number                           | The HTTP status code                                                                                |
+| `headers` | `Headers`, `Map` or plain object | Names can be in upper or lower case                                                                 |
+| `body`    | string                           | Pass text, not a stream or a `Buffer`. Only the first 65,536 and the last 8,192 characters are read |
+| `url`     | string                           | Accepted, but not used yet                                                                          |
 
 ### Levels
 
@@ -99,31 +99,39 @@ The level is our own scale for this one response. It is not a score from the ven
 
 ## Supported vendors
 
-| Vendor             | What is recognised                                             | Certainty   |
-| ------------------ | -------------------------------------------------------------- | ----------- |
-| Akamai             | "Access Denied" page with a reference that starts with 18      | `likely`    |
-| Alibaba Cloud WAF  | Block page                                                     | `likely`    |
-| AWS WAF            | Challenge and CAPTCHA, from the `x-amzn-waf-action` header     | `confirmed` |
-| AWS WAF            | Challenge page and CAPTCHA page, from the body                 | `likely`    |
-| Azure WAF          | "The request is blocked" page                                  | `likely`    |
-| Cloudflare         | Challenge, from the `cf-mitigated` header                      | `confirmed` |
-| Cloudflare         | Error codes 1005 to 1012, 1015, 1020 and 1106                  | `confirmed` |
-| Cloudflare         | Challenge page and "you have been blocked" page, from the body | `likely`    |
-| DataDome           | CAPTCHA page, ban page and Device Check                        | `likely`    |
-| F5                 | "Request Rejected" page                                        | `likely`    |
-| Fastly             | Challenge page, from the body                                  | `likely`    |
-| HUMAN (PerimeterX) | Challenge as JSON                                              | `confirmed` |
-| HUMAN (PerimeterX) | Challenge page                                                 | `likely`    |
-| Imperva            | Codes 12 and 14 to 18                                          | `confirmed` |
-| Imperva            | A code that Imperva does not document                          | `likely`    |
-| Kasada             | Challenge page                                                 | `likely`    |
-| Tencent EdgeOne    | Status 566 and 567, with the `eo-log-uuid` header              | `confirmed` |
-| Vercel             | Challenge and refusal, from the `x-vercel-mitigated` header    | `likely`    |
-| Vercel             | Challenge page, from the body                                  | `likely`    |
-| Any other          | Status 429                                                     | `likely`    |
-| Any other          | Status 403                                                     | `possible`  |
+| Vendor             | What is recognised                                                                           | Certainty   |
+| ------------------ | -------------------------------------------------------------------------------------------- | ----------- |
+| Akamai             | "Access Denied" page with a reference that starts with 18                                    | `likely`    |
+| Alibaba Cloud WAF  | Block page                                                                                   | `likely`    |
+| Anubis             | Challenge page and "Access Denied" page in English                                           | `likely`    |
+| AWS WAF            | Challenge and CAPTCHA, from the `x-amzn-waf-action` header                                   | `confirmed` |
+| AWS WAF            | Challenge page and CAPTCHA page, from the body                                               | `likely`    |
+| Azure WAF          | "The request is blocked" page                                                                | `likely`    |
+| Cloudflare         | Challenge, from the `cf-mitigated` header                                                    | `confirmed` |
+| Cloudflare         | Error codes 1005 to 1012, 1015, 1020 and 1106                                                | `confirmed` |
+| Cloudflare         | Challenge page and "you have been blocked" page, from the body                               | `likely`    |
+| CloudFront         | "Request blocked" page                                                                       | `confirmed` |
+| CloudFront         | Country block page                                                                           | `likely`    |
+| DataDome           | CAPTCHA page, ban page and Device Check                                                      | `likely`    |
+| DDoS-Guard         | Browser check page                                                                           | `likely`    |
+| F5                 | "Request Rejected" page                                                                      | `likely`    |
+| Fastly             | Challenge page, from the body                                                                | `likely`    |
+| HUMAN (PerimeterX) | Challenge as JSON                                                                            | `confirmed` |
+| HUMAN (PerimeterX) | Challenge page                                                                               | `likely`    |
+| Imperva            | Codes 12 and 14 to 18                                                                        | `confirmed` |
+| Imperva            | A code that Imperva does not document                                                        | `likely`    |
+| Kasada             | Challenge page                                                                               | `likely`    |
+| LinkedIn           | Status 999 with the `x-li-pop` header, and its login wall script                             | `likely`    |
+| Reddit             | "Blocked by network security" page, and "whoa there, pardner!" pages: refusal and rate limit | `likely`    |
+| Sucuri             | Block IDs `BLACK02`, `CUST01`, `GEO01`, `GEO02`, `IPB17`, `PAR010` and `PBI009`              | `confirmed` |
+| Sucuri             | Any other block ID, the `x-sucuri-block` header and the browser check                        | `likely`    |
+| Tencent EdgeOne    | Status 566 and 567, with the `eo-log-uuid` header                                            | `confirmed` |
+| Vercel             | Challenge and refusal, from the `x-vercel-mitigated` header                                  | `likely`    |
+| Vercel             | Challenge page, from the body                                                                | `likely`    |
+| Any other          | Status 429                                                                                   | `likely`    |
+| Any other          | Status 403                                                                                   | `possible`  |
 
-AWS WAF, Cloudflare, DataDome, F5, Fastly, Imperva and Vercel were tested with real block responses. The rules for the other six vendors come from vendor documentation and public reports, and so do these: the AWS WAF CAPTCHA, the DataDome ban page and Device Check, and the Vercel refusal. [Real samples are welcome](CONTRIBUTING.md).
+AWS WAF, Cloudflare, DataDome, F5, Fastly, Imperva, Reddit and Vercel were tested with real block responses. The rules for the other eleven vendors come from vendor documentation and public reports, and so do these: the AWS WAF CAPTCHA, the DataDome ban page and Device Check, the Reddit "whoa there, pardner!" pages and the Vercel refusal. [Real samples are welcome](CONTRIBUTING.md).
 
 ## What it cannot tell you
 
@@ -160,14 +168,14 @@ They are good tools, but they answer different questions.
 }
 ```
 
-|                       | `whatblocked`                                 | `is-antibot` 2.14                                        |
-| --------------------- | --------------------------------------------- | -------------------------------------------------------- |
-| Supported vendors     | 13 bot protections                            | More than 50: bot protections, CAPTCHAs and single sites |
-| Kind of block         | Rate limit, browser check, CAPTCHA or refusal | `waf`, `captcha`, `javascript` or `cookie`               |
-| Error code and reason | For Cloudflare and Imperva                    | No                                                       |
-| How certain it is     | `confirmed`, `likely` or `possible`           | No                                                       |
-| Evidence              | Each signal, such as `error_code=1015`        | The type of signal, such as `html`                       |
-| Dependencies          | None                                          | 3, plus their own                                        |
+|                       | `whatblocked`                                        | `is-antibot` 2.14                                        |
+| --------------------- | ---------------------------------------------------- | -------------------------------------------------------- |
+| Supported vendors     | 17 bot protections, and 2 sites: LinkedIn and Reddit | More than 50: bot protections, CAPTCHAs and single sites |
+| Kind of block         | Rate limit, browser check, CAPTCHA or refusal        | `waf`, `captcha`, `javascript` or `cookie`               |
+| Error code and reason | For Cloudflare, Imperva and Sucuri                   | No                                                       |
+| How certain it is     | `confirmed`, `likely` or `possible`                  | No                                                       |
+| Evidence              | Each signal, such as `error_code=1015`               | The type of signal, such as `html`                       |
+| Dependencies          | None                                                 | 3, plus their own                                        |
 
 Use `whatblocked` to decide what to do next, for example to slow down or to ask for access. Use `is-antibot` if you need a vendor, a CAPTCHA widget or a site that we do not support.
 

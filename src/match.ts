@@ -41,10 +41,10 @@ function matchSignalRule(
   const evidence = findEvidence(rule.signals, response);
   if (evidence.length < rule.signals.length) return null;
 
-  const { outcome, certainty } = rule;
+  const { outcome, reason = null, certainty } = rule;
   return {
     ruleId: rule.id,
-    block: createBlock({ vendor, outcome, certainty, evidence }),
+    block: createBlock({ vendor, outcome, certainty, reason, evidence }),
   };
 }
 

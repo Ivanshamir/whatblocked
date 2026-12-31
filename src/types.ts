@@ -15,16 +15,22 @@ export interface ResponseInput {
 export type Vendor =
   | 'akamai'
   | 'alibaba-cloud-waf'
+  | 'anubis'
   | 'aws-waf'
   | 'azure-waf'
   | 'cloudflare'
+  | 'cloudfront'
   | 'datadome'
+  | 'ddos-guard'
   | 'edgeone'
   | 'f5'
   | 'fastly'
   | 'human'
   | 'imperva'
   | 'kasada'
+  | 'linkedin'
+  | 'reddit'
+  | 'sucuri'
   | 'vercel';
 
 export type Outcome =

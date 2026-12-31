@@ -54,6 +54,7 @@ function blockFromStatus(status: number | null): Block | null {
 
 function findTechnologies(response: NormalizedResponse): Technology[] {
   return allVendorRules
-    .map((rules) => matchTechnology(rules.technology, response))
+    .flatMap(({ technology }) => technology ?? [])
+    .map((rule) => matchTechnology(rule, response))
     .filter((technology) => technology !== null);
 }

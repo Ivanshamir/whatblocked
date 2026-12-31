@@ -3,7 +3,8 @@ import type { BlockReason, Certainty, Outcome, Vendor } from '../types.js';
 /** Everything we know about one vendor. Each vendor has its own file. */
 export interface VendorRules {
   vendor: Vendor;
-  technology: TechnologyRule;
+  /** Left out for a single site, which is not a product that others can use. */
+  technology?: TechnologyRule;
   signalRules: readonly SignalRule[];
   codeRules: readonly CodeRule[];
 }
@@ -25,6 +26,8 @@ export interface TechnologyRule extends RuleOrigin {
 /** Shows that the vendor blocked the request. Every signal must be present. */
 export interface SignalRule extends RuleOrigin {
   outcome: Outcome;
+  /** Leave it out when the signals do not show why. */
+  reason?: BlockReason;
   certainty: Certainty;
   signals: readonly Signal[];
 }

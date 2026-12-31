@@ -1,0 +1,52 @@
+{
+  "description": "DDoS-Guard browser check. The page comes from public reports.",
+  "origin": "synthetic",
+  "date": "2026-12-30",
+  "response": {
+    "url": "https://example.com/",
+    "status": 403,
+    "headers": {
+      "content-type": "text/html",
+      "server": "ddos-guard",
+      "set-cookie": ["__ddg8_=[REMOVED]", "__ddg10_=[REMOVED]"]
+    },
+    "body": "<!DOCTYPE html>\n<html><head><title>DDoS-Guard</title><meta charset=\"utf-8\">\n<link rel=\"stylesheet\" href=\"/.well-known/ddos-guard/js-challenge/index.css\">\n<script defer=\"defer\" src=\"/.well-known/ddos-guard/js-challenge/view.js\"></script>\n<script defer=\"defer\" src=\"/.well-known/ddos-guard/js-challenge/index.js\"></script>\n<script src=\"https://check.ddos-guard.net/check.js\"></script>\n</head><body><h1>Checking your browser before accessing</h1></body></html>\n"
+  },
+  "expected": {
+    "block": {
+      "vendor": "ddos-guard",
+      "outcome": "browser-check",
+      "level": 2,
+      "certainty": "likely",
+      "code": null,
+      "reason": null,
+      "evidence": [
+        {
+          "from": "body",
+          "found": "<title>DDoS-Guard</title>"
+        },
+        {
+          "from": "body",
+          "found": "/.well-known/ddos-guard/js-challenge/"
+        }
+      ]
+    },
+    "technologies": [
+      {
+        "name": "DDoS-Guard",
+        "category": "CDN",
+        "version": null,
+        "evidence": [
+          {
+            "from": "header",
+            "found": "server: ddos-guard"
+          },
+          {
+            "from": "cookie",
+            "found": "__ddg"
+          }
+        ]
+      }
+    ]
+  }
+}

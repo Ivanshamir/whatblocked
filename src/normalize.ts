@@ -4,9 +4,11 @@ import type {
   ResponseInput,
 } from './types.js';
 
-// The block pages we have seen are 1 to 6 KB. Ten times that is a safe margin,
-// and it keeps very large or hostile pages cheap to check.
-export const MAX_BODY_LENGTH = 64 * 1024;
+// Almost all block pages we have seen are 1 to 6 KB. Ten times that is a safe
+// margin, and it keeps very large or hostile pages cheap to check.
+export const BODY_START_LENGTH = 64 * 1024;
+// Reddit puts its message at the end of a page of 240 KB.
+export const BODY_END_LENGTH = 8 * 1024;
 
 export interface NormalizedResponse {
   status: number | null;
@@ -26,8 +28,13 @@ export function normalizeResponse(response: ResponseInput): NormalizedResponse {
     status: typeof status === 'number' ? status : null,
     headers,
     cookieNames,
-    body: typeof body === 'string' ? body.slice(0, MAX_BODY_LENGTH) : '',
+    body: typeof body === 'string' ? shortenBody(body) : '',
   };
+}
+
+function shortenBody(body: string): string {
+  if (body.length <= BODY_START_LENGTH + BODY_END_LENGTH) return body;
+  return `${body.slice(0, BODY_START_LENGTH)}\n${body.slice(-BODY_END_LENGTH)}`;
 }
 
 function collectHeaders(
