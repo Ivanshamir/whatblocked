@@ -32,14 +32,18 @@ export const anubis: VendorRules = {
       id: 'anubis.denied-page',
       outcome: 'denied',
       certainty: 'likely',
-      // The image is also on its server error page. The text is translated, so
-      // this only recognises the English page.
+      // The image is also on its server error pages, and the text is translated.
+      // Only a refusal ends with the code of a rule, in every language.
       signals: [
         { from: 'body', text: '<img id="image" alt="Sad Anubis"' },
-        { from: 'body', text: '<p>Access Denied: error code ' },
+        {
+          from: 'body',
+          name: 'error code',
+          pattern: /<p>[^<>]{1,200} [0-9a-f]{8,64}\.<\/p>/,
+        },
       ],
       source: `${CODE}/lib/anubis.go`,
-      checkedOn: '2026-12-30',
+      checkedOn: '2026-12-31',
     },
   ],
   codeRules: [],

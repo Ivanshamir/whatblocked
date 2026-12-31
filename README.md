@@ -103,7 +103,7 @@ The level is our own scale for this one response. It is not a score from the ven
 | ------------------ | -------------------------------------------------------------------------------------------- | ----------- |
 | Akamai             | "Access Denied" page with a reference that starts with 18                                    | `likely`    |
 | Alibaba Cloud WAF  | Block page and browser check                                                                 | `likely`    |
-| Anubis             | Challenge page and "Access Denied" page in English                                           | `likely`    |
+| Anubis             | Challenge page and "Access Denied" page                                                      | `likely`    |
 | AWS WAF            | Challenge and CAPTCHA, from the `x-amzn-waf-action` header                                   | `confirmed` |
 | AWS WAF            | Challenge page and CAPTCHA page, from the body                                               | `likely`    |
 | Azure WAF          | "The request is blocked" page                                                                | `likely`    |
@@ -131,7 +131,7 @@ The level is our own scale for this one response. It is not a score from the ven
 | Any other          | Status 429                                                                                   | `likely`    |
 | Any other          | Status 403                                                                                   | `possible`  |
 
-Akamai, Alibaba Cloud WAF, AWS WAF, Cloudflare, DataDome, F5, Fastly, Imperva, Reddit, Sucuri and Vercel were tested with real block responses. The rules for the other eight vendors come from vendor documentation and public reports, and so do these: the Alibaba Cloud WAF block page, the AWS WAF CAPTCHA, the DataDome ban page and Device Check, the Reddit "whoa there, pardner!" pages, the Sucuri block page and the Vercel refusal. [Real samples are welcome](CONTRIBUTING.md).
+Akamai, Alibaba Cloud WAF, Anubis, AWS WAF, Cloudflare, DataDome, F5, Fastly, Imperva, Reddit, Sucuri and Vercel were tested with real block responses. The rules for the other seven vendors come from vendor documentation and public reports, and so do these: the Alibaba Cloud WAF block page, the AWS WAF CAPTCHA, the DataDome ban page and Device Check, the Reddit "whoa there, pardner!" pages, the Sucuri block page and the Vercel refusal. [Real samples are welcome](CONTRIBUTING.md).
 
 ## What it cannot tell you
 
@@ -168,16 +168,25 @@ They are good tools, but they answer different questions.
 }
 ```
 
-|                       | `whatblocked`                                        | `is-antibot` 2.14                                        |
-| --------------------- | ---------------------------------------------------- | -------------------------------------------------------- |
-| Supported vendors     | 17 bot protections, and 2 sites: LinkedIn and Reddit | More than 50: bot protections, CAPTCHAs and single sites |
-| Kind of block         | Rate limit, browser check, CAPTCHA or refusal        | `waf`, `captcha`, `javascript` or `cookie`               |
-| Error code and reason | For Cloudflare, Imperva and Sucuri                   | No                                                       |
-| How certain it is     | `confirmed`, `likely` or `possible`                  | No                                                       |
-| Evidence              | Each signal, such as `error_code=1015`               | The type of signal, such as `html`                       |
-| Dependencies          | None                                                 | 3, plus their own                                        |
+The kind of block decides what you can do next. These are real pages, tested with `is-antibot` 2.14.12:
 
-Use `whatblocked` to decide what to do next, for example to slow down or to ask for access. Use `is-antibot` if you need a vendor, a CAPTCHA widget or a site that we do not support.
+| Page                            | `whatblocked`                       | `is-antibot` | What you can do                   |
+| ------------------------------- | ----------------------------------- | ------------ | --------------------------------- |
+| Cloudflare: too many requests   | `rate-limited`                      | `waf`        | Slow down                         |
+| Cloudflare: country not allowed | `denied`, with the reason `country` | `waf`        | Ask the site for access           |
+| DataDome: CAPTCHA               | `captcha`                           | `javascript` | Open the page in a normal browser |
+| Anubis: access denied           | `denied`                            | `javascript` | Ask the site for access           |
+
+|                                          | `whatblocked`                                                     | `is-antibot` 2.14                          |
+| ---------------------------------------- | ----------------------------------------------------------------- | ------------------------------------------ |
+| Kind of block                            | `rate-limited`, `browser-check`, `captcha`, `denied` or `unknown` | `waf`, `javascript`, `captcha` or `cookie` |
+| Error code and reason                    | For Cloudflare, Imperva and Sucuri                                | No                                         |
+| How certain it is                        | `confirmed`, `likely` or `possible`                               | No                                         |
+| Status 403 or 429 from an unknown vendor | Reported as `unknown` or `rate-limited`                           | Not reported                               |
+| Evidence                                 | Each signal, such as `error_code=1015`                            | The type of signal, such as `html`         |
+| Dependencies                             | None                                                              | 3, plus their own                          |
+
+Use `whatblocked` to decide what to do next, for example to slow down or to ask for access. `is-antibot` knows more vendors, CAPTCHA widgets and single sites, and it can name some vendors when a request gets no response. Use it if you need those.
 
 Wappalyzer tells you what a site is built with, not why a request failed. The original project went private in 2023. [Its open-source continuation](https://github.com/enthec/webappanalyzer) uses the GPL-3.0 licence, while `whatblocked` uses MIT.
 
