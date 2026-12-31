@@ -25,6 +25,7 @@ export type Vendor =
   | 'edgeone'
   | 'f5'
   | 'fastly'
+  | 'google'
   | 'human'
   | 'imperva'
   | 'kasada'

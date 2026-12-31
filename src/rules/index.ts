@@ -10,6 +10,7 @@ import { ddosGuard } from './ddos-guard.js';
 import { edgeone } from './edgeone.js';
 import { f5 } from './f5.js';
 import { fastly } from './fastly.js';
+import { google } from './google.js';
 import { human } from './human.js';
 import { imperva } from './imperva.js';
 import { kasada } from './kasada.js';
@@ -32,6 +33,7 @@ export const allVendorRules: readonly VendorRules[] = [
   edgeone,
   f5,
   fastly,
+  google,
   human,
   imperva,
   kasada,

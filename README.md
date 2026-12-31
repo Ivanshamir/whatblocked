@@ -112,7 +112,7 @@ The level is our own scale for this one response. It is not a score from the ven
 | Vendor             | What is recognised                                                                           | Certainty   |
 | ------------------ | -------------------------------------------------------------------------------------------- | ----------- |
 | Akamai             | "Access Denied" page with a reference that starts with 18                                    | `likely`    |
-| Alibaba Cloud WAF  | Block page and browser check                                                                 | `likely`    |
+| Alibaba Cloud WAF  | Block page, browser check and CAPTCHA page                                                   | `likely`    |
 | Anubis             | Challenge page and "Access Denied" page                                                      | `likely`    |
 | AWS WAF            | Challenge and CAPTCHA, from the `x-amzn-waf-action` header                                   | `confirmed` |
 | AWS WAF            | Challenge page and CAPTCHA page, from the body                                               | `likely`    |
@@ -126,6 +126,7 @@ The level is our own scale for this one response. It is not a score from the ven
 | DDoS-Guard         | Browser check page                                                                           | `likely`    |
 | F5                 | "Request Rejected" page                                                                      | `likely`    |
 | Fastly             | Challenge page, from the body                                                                | `likely`    |
+| Google             | "Unusual traffic" page with a CAPTCHA, and "Sorry..." page                                   | `likely`    |
 | HUMAN (PerimeterX) | Challenge as JSON                                                                            | `confirmed` |
 | HUMAN (PerimeterX) | Challenge page                                                                               | `likely`    |
 | Imperva            | Codes 12 and 14 to 18                                                                        | `confirmed` |
@@ -141,7 +142,7 @@ The level is our own scale for this one response. It is not a score from the ven
 | Any other          | Status 429                                                                                   | `likely`    |
 | Any other          | Status 403                                                                                   | `possible`  |
 
-Akamai, Alibaba Cloud WAF, Anubis, AWS WAF, Cloudflare, DataDome, F5, Fastly, Imperva, Reddit, Sucuri and Vercel were tested with real block responses. The rules for the other seven vendors come from vendor documentation and public reports, and so do these: the Alibaba Cloud WAF block page, the AWS WAF CAPTCHA, the DataDome ban page and Device Check, the Reddit "whoa there, pardner!" pages, the Sucuri block page and the Vercel refusal. [Real samples are welcome](CONTRIBUTING.md).
+Akamai, Alibaba Cloud WAF, Anubis, AWS WAF, Cloudflare, DataDome, F5, Fastly, Imperva, Reddit, Sucuri and Vercel were tested with real block responses. The rules for the other eight vendors come from vendor documentation and public reports, and so do these: the Alibaba Cloud WAF block page and CAPTCHA page, the AWS WAF CAPTCHA, the DataDome ban page and Device Check, the Reddit "whoa there, pardner!" pages, the Sucuri block page and the Vercel refusal. [Real samples are welcome](CONTRIBUTING.md).
 
 ## What it cannot tell you
 

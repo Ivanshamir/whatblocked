@@ -45,6 +45,20 @@ export const alibabaCloudWaf: VendorRules = {
       source: 'observed',
       checkedOn: '2026-12-31',
     },
+    {
+      id: 'alibaba-cloud-waf.captcha',
+      outcome: 'captcha',
+      certainty: 'likely',
+      // This page comes from public reports. Its title is empty, while a normal
+      // page that uses the same CAPTCHA has one.
+      signals: [
+        { from: 'body', text: '<title></title>' },
+        { from: 'body', text: 'window._waf_is_mobile=' },
+        { from: 'body', text: 'AliyunCaptcha.js' },
+      ],
+      source: 'observed',
+      checkedOn: '2026-12-31',
+    },
   ],
   codeRules: [],
 };

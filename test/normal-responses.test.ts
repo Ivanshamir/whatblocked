@@ -36,6 +36,14 @@ const normalResponses: NormalResponse[] = [
     technology: undefined,
   },
   {
+    name: 'a login page with the Alibaba Cloud CAPTCHA',
+    response: {
+      status: 200,
+      body: '<title>Log in</title><div id="captcha-element"></div><script src="https://o.alicdn.com/captcha-frontend/aliyunCaptcha/AliyunCaptcha.js"></script>',
+    },
+    technology: undefined,
+  },
+  {
     name: 'a missing page behind Azure Front Door',
     response: { status: 404, headers: { 'x-azure-ref': 'example' } },
     technology: 'Azure Front Door',
@@ -63,6 +71,22 @@ const normalResponses: NormalResponse[] = [
     name: 'a page behind F5 Distributed Cloud',
     response: { status: 200, headers: { server: 'volt-adc' } },
     technology: 'F5 Distributed Cloud',
+  },
+  {
+    name: 'a page of search results that quotes the messages of Google',
+    response: {
+      status: 200,
+      body: '<title>unusual traffic - Google Search</title><h3>Our systems have detected unusual traffic from your computer network</h3><p>We are sorry, but your computer or network may be sending automated queries.</p>',
+    },
+    technology: undefined,
+  },
+  {
+    name: 'a page of another site with a form called captcha-form',
+    response: {
+      status: 200,
+      body: '<title>Contact us</title><form id="captcha-form" action="index" method="post"></form>',
+    },
+    technology: undefined,
   },
   {
     name: 'a page that loads the HUMAN sensor',
