@@ -28,13 +28,17 @@ const HEADER_CLEANERS = new Map<string, HeaderCleaner>([
   ['cf-mitigated', cleanText],
   ['x-amzn-waf-action', cleanText],
   ['x-datadome', cleanText],
+  ['x-sucuri-block', cleanText],
   ['x-vercel-mitigated', cleanText],
   ['cf-ray', () => REMOVED],
   ['x-iinfo', () => REMOVED],
   ['akamai-grn', () => REMOVED],
   ['eo-log-uuid', () => REMOVED],
+  ['x-amz-cf-id', () => REMOVED],
   ['x-azure-ref', () => REMOVED],
   ['x-kpsdk-ct', () => REMOVED],
+  ['x-li-pop', () => REMOVED],
+  ['x-sucuri-id', () => REMOVED],
   ['x-vercel-id', () => REMOVED],
   ['x-served-by', cleanServedBy],
   ['set-cookie', cleanCookie],
@@ -59,6 +63,9 @@ const DATADOME_SITE_NUMBER = /'s':\d{1,20}/g;
 const AKAMAI_REFERENCE =
   /\b(\d{1,3}(?:\.|&#46;))[0-9a-f]{5,12}(?:(?:\.|&#46;)[0-9a-f]{5,12}){2}\b/g;
 const AZURE_REFERENCE = /(Ref [ABC]: )[\w:-]{1,64}/g;
+const SUCURI_TOKEN = /(sucuri_cloudproxy_js='',S=')[^']{1,20000}/g;
+// The number of the server that answered, which shows where the caller is.
+const SUCURI_SERVER_ID = /(Server ID:<\/td>\s{0,10}<td><span>)\d{1,10}/g;
 // It starts with the region that answered, which shows where the caller is.
 const VERCEL_REQUEST_ID = /\b[a-z]{3}\d{1,2}::[\w:-]{8,100}/g;
 const HEX_ID = /\b[0-9a-f]{16,}(?:-[a-z]{3})?\b/gi;
@@ -91,6 +98,8 @@ export function cleanText(text: string, siteHost: string): string {
     .replace(DATADOME_SITE_NUMBER, "'s':0")
     .replace(AKAMAI_REFERENCE, `$1${REMOVED}`)
     .replace(AZURE_REFERENCE, `$1${REMOVED}`)
+    .replace(SUCURI_TOKEN, `$1${REMOVED}`)
+    .replace(SUCURI_SERVER_ID, `$1${REMOVED}`)
     .replace(VERCEL_REQUEST_ID, REMOVED)
     .replace(HEX_ID, REMOVED)
     .replace(LONG_TOKEN, REMOVED)

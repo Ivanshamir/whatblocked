@@ -81,6 +81,55 @@ const normalResponses: NormalResponse[] = [
     },
     technology: undefined,
   },
+  {
+    name: 'an Anubis page for a server error',
+    response: {
+      status: 500,
+      body: '<script id="anubis_challenge" type="application/json">null\n</script><img id="image" alt="Sad Anubis"><p>Internal Server Error: administrator has misconfigured Anubis.</p>',
+    },
+    technology: undefined,
+  },
+  {
+    name: 'a CloudFront page for a server error',
+    response: {
+      status: 502,
+      headers: { 'x-amz-cf-id': 'example' },
+      body: "<TITLE>ERROR: The request could not be satisfied</TITLE>CloudFront wasn't able to connect to the origin.",
+    },
+    technology: 'Amazon CloudFront',
+  },
+  {
+    name: 'the website of DDoS-Guard',
+    response: {
+      status: 200,
+      headers: { server: 'ddos-guard' },
+      body: '<title>DDoS-Guard | Reliable DDoS Protection</title>',
+    },
+    technology: 'DDoS-Guard',
+  },
+  {
+    name: 'a page behind Sucuri',
+    response: { status: 200, headers: { 'x-sucuri-id': 'example' } },
+    technology: 'Sucuri',
+  },
+  {
+    name: 'a page on LinkedIn',
+    response: { status: 200, headers: { 'x-li-pop': 'example' } },
+    technology: undefined,
+  },
+  {
+    name: 'status 999 from another server',
+    response: { status: 999 },
+    technology: undefined,
+  },
+  {
+    name: 'a Reddit post about a block',
+    response: {
+      status: 200,
+      body: '<title>Blocked : r/help</title><h1>whoa there, pardner!</h1>',
+    },
+    technology: undefined,
+  },
 ];
 
 for (const { name, response, technology } of normalResponses) {

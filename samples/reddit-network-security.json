@@ -1,0 +1,34 @@
+{
+  "description": "A request that Reddit refused, shortened. The full page has 240,000 characters, mostly styles and one image, and the message is at the end.",
+  "origin": "captured",
+  "date": "2026-12-30",
+  "response": {
+    "url": "https://example.com/",
+    "status": 403,
+    "headers": {
+      "content-type": "text/html"
+    },
+    "body": "<body class=theme-beta>\n    <div>\n        <style></style>\n        <div class=\"items-center flex flex-col w-full\" rpl>\n            <div class=\"items-center flex flex-col w-full box-border gap-md pb-md px-md\">\n                <div class=\"items-center flex flex-col max-w-[480px] text-center\">\n                    <div class=\"font-bold text-24 text-neutral-content-strong\">You've been blocked by network security.</div>\n                    <div class=\"text-16 text-neutral-content-weak\">\n                        <div class=pt-md>\n                            If you think you've been blocked by mistake, file a ticket below and we'll look into it.\n                        </div>\n                    </div>\n                </div>\n            </div>\n        </div>\n    </div>\n"
+  },
+  "expected": {
+    "block": {
+      "vendor": "reddit",
+      "outcome": "denied",
+      "level": 4,
+      "certainty": "likely",
+      "code": null,
+      "reason": null,
+      "evidence": [
+        {
+          "from": "body",
+          "found": "<body class=theme-beta>"
+        },
+        {
+          "from": "body",
+          "found": "You've been blocked by network security."
+        }
+      ]
+    },
+    "technologies": []
+  }
+}

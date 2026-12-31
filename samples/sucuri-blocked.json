@@ -1,0 +1,45 @@
+{
+  "description": "A country that the site blocks with Sucuri. The page comes from public reports.",
+  "origin": "synthetic",
+  "date": "2026-12-30",
+  "response": {
+    "url": "https://example.com/",
+    "status": 403,
+    "headers": {
+      "content-type": "text/html",
+      "server": "Sucuri/Cloudproxy",
+      "x-sucuri-id": "[REMOVED]",
+      "x-sucuri-block": "GEO02"
+    },
+    "body": "<!DOCTYPE html>\n<html lang=\"en\" xmlns=\"http://www.w3.org/1999/xhtml\">\n<head>\n<title>Sucuri WebSite Firewall - Access Denied</title>\n</head>\n<body>\n<h1>Access Denied - Sucuri Website Firewall</h1>\n<h2>Block details:</h2>\n<table class=\"property-table overflow-break-all line-height-16\">\n<tr>\n<td>Your IP:</td>\n<td><span>192.0.2.1</span></td>\n</tr>\n<tr><td>Block ID:</td>\n<td><span>GEO02</span></td>\n</tr>\n<tr>\n<td>Server ID:</td>\n<td><span>[REMOVED]</span></td></tr>\n</table>\n</body>\n</html>\n"
+  },
+  "expected": {
+    "block": {
+      "vendor": "sucuri",
+      "outcome": "denied",
+      "level": 4,
+      "certainty": "confirmed",
+      "code": "GEO02",
+      "reason": "country",
+      "evidence": [
+        {
+          "from": "body",
+          "found": "Block ID=GEO02"
+        }
+      ]
+    },
+    "technologies": [
+      {
+        "name": "Sucuri",
+        "category": "WAF",
+        "version": null,
+        "evidence": [
+          {
+            "from": "header",
+            "found": "x-sucuri-id"
+          }
+        ]
+      }
+    ]
+  }
+}

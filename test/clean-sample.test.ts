@@ -185,6 +185,20 @@ test('removes the request ID of a Vercel page, with its region', () => {
   );
 });
 
+test('removes the token and the server number of a Sucuri page', () => {
+  assert.equal(
+    cleanText(
+      "sucuri_cloudproxy_js='',S='Yj1TdHJpbmcu+Zy/b==';L=S.length",
+      'site.test',
+    ),
+    "sucuri_cloudproxy_js='',S='[REMOVED]';L=S.length",
+  );
+  assert.equal(
+    cleanText('<td>Server ID:</td>\n<td><span>13006</span></td>', 'site.test'),
+    '<td>Server ID:</td>\n<td><span>[REMOVED]</span></td>',
+  );
+});
+
 test('keeps the headers that show a vendor, without their private values', () => {
   const { headers } = cleanResponse({
     url: 'https://site.test/',
@@ -192,10 +206,14 @@ test('keeps the headers that show a vendor, without their private values', () =>
     headers: {
       'akamai-grn': '0.05313217.1567801841.1457a3',
       'eo-log-uuid': '4105283880544427145',
+      'x-amz-cf-id': 'yhQl02c11njFMyMPI0o815Chh==',
       'x-azure-ref': '20261230T104152Z-1866bd746bd8js8b',
       'x-datadome': 'protected',
       'x-datadome-cid': 'AHrlqAAAAAMAkNMa',
       'x-kpsdk-ct': '07Eg0DYigJa6',
+      'x-li-pop': 'afd-prod-lor1-x',
+      'x-sucuri-block': 'GEO02',
+      'x-sucuri-id': '13006',
       'x-vercel-id': 'syd1::8kc7t-1793928390974-3ef8b53911f7',
       'x-vercel-mitigated': 'deny',
     },
@@ -205,9 +223,13 @@ test('keeps the headers that show a vendor, without their private values', () =>
   assert.deepEqual(headers, {
     'akamai-grn': '[REMOVED]',
     'eo-log-uuid': '[REMOVED]',
+    'x-amz-cf-id': '[REMOVED]',
     'x-azure-ref': '[REMOVED]',
     'x-datadome': 'protected',
     'x-kpsdk-ct': '[REMOVED]',
+    'x-li-pop': '[REMOVED]',
+    'x-sucuri-block': 'GEO02',
+    'x-sucuri-id': '[REMOVED]',
     'x-vercel-id': '[REMOVED]',
     'x-vercel-mitigated': 'deny',
   });

@@ -1,0 +1,48 @@
+{
+  "description": "Sucuri browser check. The page comes from public reports.",
+  "origin": "synthetic",
+  "date": "2026-12-30",
+  "response": {
+    "url": "https://example.com/",
+    "status": 307,
+    "headers": {
+      "content-type": "text/html",
+      "server": "Sucuri/Cloudproxy",
+      "x-sucuri-id": "[REMOVED]"
+    },
+    "body": "<html><title>You are being redirected...</title>\n<noscript>Javascript is required. Please enable javascript before you are allowed to see this page.</noscript>\n<script>var s={},u,c,U,r,i,l=0,a,e=eval,w=String.fromCharCode,sucuri_cloudproxy_js='',S='[REMOVED]';</script></html>"
+  },
+  "expected": {
+    "block": {
+      "vendor": "sucuri",
+      "outcome": "browser-check",
+      "level": 2,
+      "certainty": "likely",
+      "code": null,
+      "reason": null,
+      "evidence": [
+        {
+          "from": "body",
+          "found": "<title>You are being redirected...</title>"
+        },
+        {
+          "from": "body",
+          "found": "sucuri_cloudproxy_js=''"
+        }
+      ]
+    },
+    "technologies": [
+      {
+        "name": "Sucuri",
+        "category": "WAF",
+        "version": null,
+        "evidence": [
+          {
+            "from": "header",
+            "found": "x-sucuri-id"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -2,7 +2,11 @@ import assert from 'node:assert/strict';
 import type { IncomingHttpHeaders } from 'node:http';
 import { test } from 'node:test';
 import type { HeadersInput, ResponseInput } from 'whatblocked';
-import { MAX_BODY_LENGTH, normalizeResponse } from '../dist/normalize.js';
+import {
+  BODY_END_LENGTH,
+  BODY_START_LENGTH,
+  normalizeResponse,
+} from '../dist/normalize.js';
 
 const expectedHeaders = new Map([
   ['server', ['cloudflare']],
@@ -103,8 +107,11 @@ test('ignores values of the wrong type', () => {
   });
 });
 
-test('keeps only the start of a large body', () => {
-  const body = 'a'.repeat(MAX_BODY_LENGTH + 1);
+test('keeps only the start and the end of a large body', () => {
+  const start = 'a'.repeat(BODY_START_LENGTH);
+  const end = 'c'.repeat(BODY_END_LENGTH);
+  const body = `${start}${'b'.repeat(1_000_000)}${end}`;
 
-  assert.equal(normalizeResponse({ body }).body.length, MAX_BODY_LENGTH);
+  assert.equal(normalizeResponse({ body }).body, `${start}\n${end}`);
+  assert.equal(normalizeResponse({ body: start + end }).body, start + end);
 });
