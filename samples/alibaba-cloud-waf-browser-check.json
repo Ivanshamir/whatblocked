@@ -1,0 +1,48 @@
+{
+  "description": "Alibaba Cloud WAF browser check, without its scripts. The status is 200, although the page is a block.",
+  "origin": "captured",
+  "date": "2026-12-31",
+  "response": {
+    "url": "https://example.com/",
+    "status": 200,
+    "headers": {
+      "content-type": "text/html",
+      "server": "Tengine",
+      "set-cookie": ["acw_tc=[REMOVED]"]
+    },
+    "body": "<textarea id=\"renderData\" style=\"display:none\">{\"_waf_bd8ce2ce37\":\"[REMOVED]\"}</textarea><!doctype html><html><head><meta charset=\"utf-8\"><meta name=\"aliyun_waf_aa\" content=\"[REMOVED]\"><meta name=\"aliyun_waf_oo\" content=\"[REMOVED]\"><meta name=\"aliyun_waf_00\" content=\"[REMOVED]\"><script src=\"/[REMOVED]\"></script><script name=\"aliyunwaf_6a6f5ea8\">[REMOVED]</script><textarea name=\"aliyunwaf_c0e0d6d7\" style=\"display:none\">[REMOVED]</textarea><meta name=\"aliyun_waf_bb\" content=\"[REMOVED]\"></head></html>"
+  },
+  "expected": {
+    "block": {
+      "vendor": "alibaba-cloud-waf",
+      "outcome": "browser-check",
+      "level": 2,
+      "certainty": "likely",
+      "code": null,
+      "reason": null,
+      "evidence": [
+        {
+          "from": "body",
+          "found": "<textarea id=\"renderData\""
+        },
+        {
+          "from": "body",
+          "found": "<meta name=\"aliyun_waf_aa\""
+        }
+      ]
+    },
+    "technologies": [
+      {
+        "name": "Alibaba Cloud WAF",
+        "category": "WAF",
+        "version": null,
+        "evidence": [
+          {
+            "from": "cookie",
+            "found": "acw_tc"
+          }
+        ]
+      }
+    ]
+  }
+}

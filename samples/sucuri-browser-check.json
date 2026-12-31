@@ -1,7 +1,7 @@
 {
-  "description": "Sucuri browser check. The page comes from public reports.",
-  "origin": "synthetic",
-  "date": "2026-12-30",
+  "description": "Sucuri browser check, with a shortened script. The status is 307, but there is no address to go to.",
+  "origin": "captured",
+  "date": "2026-12-31",
   "response": {
     "url": "https://example.com/",
     "status": 307,
@@ -10,7 +10,7 @@
       "server": "Sucuri/Cloudproxy",
       "x-sucuri-id": "[REMOVED]"
     },
-    "body": "<html><title>You are being redirected...</title>\n<noscript>Javascript is required. Please enable javascript before you are allowed to see this page.</noscript>\n<script>var s={},u,c,U,r,i,l=0,a,e=eval,w=String.fromCharCode,sucuri_cloudproxy_js='',S='[REMOVED]';</script></html>"
+    "body": "\t        <html><title>You are being redirected...</title>\n\t\t<noscript>Javascript is required. Please enable javascript before you are allowed to see this page.</noscript>\n\t\t<script>var s={},u,c,U,r,i,l=0,a,e=eval,w=String.fromCharCode,sucuri_cloudproxy_js='',S='[REMOVED]';L=S.length;U=0;r='';</script></html>\n        \t\n"
   },
   "expected": {
     "block": {

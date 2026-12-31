@@ -102,7 +102,7 @@ The level is our own scale for this one response. It is not a score from the ven
 | Vendor             | What is recognised                                                                           | Certainty   |
 | ------------------ | -------------------------------------------------------------------------------------------- | ----------- |
 | Akamai             | "Access Denied" page with a reference that starts with 18                                    | `likely`    |
-| Alibaba Cloud WAF  | Block page                                                                                   | `likely`    |
+| Alibaba Cloud WAF  | Block page and browser check                                                                 | `likely`    |
 | Anubis             | Challenge page and "Access Denied" page in English                                           | `likely`    |
 | AWS WAF            | Challenge and CAPTCHA, from the `x-amzn-waf-action` header                                   | `confirmed` |
 | AWS WAF            | Challenge page and CAPTCHA page, from the body                                               | `likely`    |
@@ -131,7 +131,7 @@ The level is our own scale for this one response. It is not a score from the ven
 | Any other          | Status 429                                                                                   | `likely`    |
 | Any other          | Status 403                                                                                   | `possible`  |
 
-AWS WAF, Cloudflare, DataDome, F5, Fastly, Imperva, Reddit and Vercel were tested with real block responses. The rules for the other eleven vendors come from vendor documentation and public reports, and so do these: the AWS WAF CAPTCHA, the DataDome ban page and Device Check, the Reddit "whoa there, pardner!" pages and the Vercel refusal. [Real samples are welcome](CONTRIBUTING.md).
+Akamai, Alibaba Cloud WAF, AWS WAF, Cloudflare, DataDome, F5, Fastly, Imperva, Reddit, Sucuri and Vercel were tested with real block responses. The rules for the other eight vendors come from vendor documentation and public reports, and so do these: the Alibaba Cloud WAF block page, the AWS WAF CAPTCHA, the DataDome ban page and Device Check, the Reddit "whoa there, pardner!" pages, the Sucuri block page and the Vercel refusal. [Real samples are welcome](CONTRIBUTING.md).
 
 ## What it cannot tell you
 

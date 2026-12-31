@@ -26,6 +26,25 @@ export const alibabaCloudWaf: VendorRules = {
       source: `${DOCS}/how-to-troubleshoot-405-errors`,
       checkedOn: '2026-12-30',
     },
+    {
+      id: 'alibaba-cloud-waf.browser-check',
+      outcome: 'browser-check',
+      certainty: 'likely',
+      signals: [
+        {
+          from: 'body',
+          name: '<textarea id="renderData"',
+          // Alibaba can add its script to normal pages, and public reports show
+          // the same tags on its CAPTCHA page. So the page must start with
+          // exactly this one value.
+          pattern:
+            /^\s{0,20}<textarea id="renderData" style="display:none">\{"_waf_\w{1,20}":"[^"]{1,500}"\}<\/textarea>/,
+        },
+        { from: 'body', text: '<meta name="aliyun_waf_aa"' },
+      ],
+      source: 'observed',
+      checkedOn: '2026-12-31',
+    },
   ],
   codeRules: [],
 };

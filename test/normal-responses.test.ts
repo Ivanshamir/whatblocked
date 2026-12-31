@@ -18,9 +18,22 @@ const normalResponses: NormalResponse[] = [
     technology: undefined,
   },
   {
+    name: 'a page behind Akamai',
+    response: { status: 200, headers: { 'akamai-grn': 'example' } },
+    technology: 'Akamai',
+  },
+  {
     name: 'a page behind Alibaba Cloud WAF',
     response: { status: 200, headers: { 'set-cookie': 'acw_tc=example' } },
     technology: 'Alibaba Cloud WAF',
+  },
+  {
+    name: 'a page with tags that Alibaba Cloud WAF added',
+    response: {
+      status: 200,
+      body: '<!doctype html><html><head><meta name="aliyun_waf_aa" content="example"></head><body><h1>News</h1><textarea id="renderData" style="display:none">{"_waf_bd8ce2ce37":"example"}</textarea></body></html>',
+    },
+    technology: undefined,
   },
   {
     name: 'a missing page behind Azure Front Door',

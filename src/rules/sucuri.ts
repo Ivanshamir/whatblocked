@@ -27,13 +27,12 @@ export const sucuri: VendorRules = {
       id: 'sucuri.browser-check',
       outcome: 'browser-check',
       certainty: 'likely',
-      // From a public report.
       signals: [
         { from: 'body', text: '<title>You are being redirected...</title>' },
         { from: 'body', text: "sucuri_cloudproxy_js=''" },
       ],
       source: 'observed',
-      checkedOn: '2026-12-30',
+      checkedOn: '2026-12-31',
     },
     {
       id: 'sucuri.denied-header',
