@@ -19,6 +19,7 @@ import { linkedin } from './linkedin.js';
 import { litespeed } from './litespeed.js';
 import { reddit } from './reddit.js';
 import type { TechnologyRule, VendorRules } from './rule.js';
+import { siteSystems } from './site-systems.js';
 import { siteground } from './siteground.js';
 import { sucuri } from './sucuri.js';
 import { vercel } from './vercel.js';
@@ -51,4 +52,5 @@ export const allVendorRules: readonly VendorRules[] = [
 export const allTechnologyRules: readonly TechnologyRule[] = [
   ...allVendorRules.flatMap(({ technology }) => technology ?? []),
   ...captchaProducts,
+  ...siteSystems,
 ];

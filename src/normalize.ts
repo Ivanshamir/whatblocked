@@ -16,6 +16,7 @@ export interface NormalizedResponse {
   cookieNames: ReadonlySet<string>;
   body: string;
   scriptAddresses: readonly string[];
+  generators: readonly string[];
 }
 
 export function normalizeResponse(response: ResponseInput): NormalizedResponse {
@@ -32,7 +33,8 @@ export function normalizeResponse(response: ResponseInput): NormalizedResponse {
     headers,
     cookieNames,
     body,
-    scriptAddresses: readScriptAddresses(body),
+    scriptAddresses: readAll(SCRIPT_ADDRESS, body),
+    generators: readAll(GENERATOR, body),
   };
 }
 
@@ -46,11 +48,12 @@ function shortenBody(body: string): string {
 export const SCRIPT_ADDRESS =
   /<script[^<>]{0,500}?\ssrc=["']?([^"'\s<>]{1,500})/gi;
 
-function readScriptAddresses(body: string): string[] {
-  return Array.from(
-    body.matchAll(SCRIPT_ADDRESS),
-    ([, address = '']) => address,
-  );
+// The tag in which a system names itself, such as "WordPress 6.9.1".
+export const GENERATOR =
+  /<meta\s{1,10}name=["']?generator["']?\s{1,10}content=["']([^"'<>]{1,200})/gi;
+
+function readAll(pattern: RegExp, body: string): string[] {
+  return Array.from(body.matchAll(pattern), ([, value = '']) => value);
 }
 
 function collectHeaders(
