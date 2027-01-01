@@ -1,0 +1,33 @@
+{
+  "description": "SiteGround browser check: the first response, which sends the visitor to the check. The Internet Archive saved this response. The status is 202, although the page is a block.",
+  "origin": "captured",
+  "date": "2025-12-19",
+  "response": {
+    "url": "https://example.com/",
+    "status": 202,
+    "headers": {
+      "content-type": "text/html",
+      "server": "nginx",
+      "set-cookie": ["nevercache-b0=[REMOVED]"],
+      "sg-captcha": "challenge"
+    },
+    "body": "<html><head><link rel=\"icon\" href=\"data:;\"><meta http-equiv=\"refresh\" content=\"0;/.well-known/sgcaptcha/?r=[REMOVED]&y=[REMOVED]\"></meta></head></html>"
+  },
+  "expected": {
+    "block": {
+      "vendor": "siteground",
+      "outcome": "browser-check",
+      "level": 2,
+      "certainty": "confirmed",
+      "code": null,
+      "reason": null,
+      "evidence": [
+        {
+          "from": "body",
+          "found": "<meta http-equiv=\"refresh\" content=\"0;/.well-known/sgcaptcha/"
+        }
+      ]
+    },
+    "technologies": []
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "description": "SiteGround browser check: the page that runs the check, without its scripts. The Internet Archive saved this response. The status is 200, although the page is a block.",
+  "origin": "captured",
+  "date": "2024-01-18",
+  "response": {
+    "url": "https://example.com/",
+    "status": 200,
+    "headers": {
+      "content-type": "text/html",
+      "server": "nginx",
+      "set-cookie": ["nevercache-b0=[REMOVED]"],
+      "sg-captcha": "challenge"
+    },
+    "body": "<!doctype html><html xmlns=\"http://www.w3.org/1999/xhtml\" xml:lang=\"en\" lang=\"en\"><head><meta charset=\"utf-8\"/><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><meta name=\"ROBOTS\" content=\"NOINDEX, NOFOLLOW\"><noscript><meta http-equiv=\"refresh\" content=\"0;/.well-known/captcha/?r=[REMOVED]\"></noscript><title>Robot Challenge Screen</title><link rel=\"icon\" href=\"data:;\"><script>const sgchallenge=\"[REMOVED]\";\nconst sgsubmit_url=\"/.well-known/sgcaptcha/?r=[REMOVED]\";const sgfallback_url=\"/.well-known/captcha/?r=[REMOVED]\";</script></head><body></body></html>"
+  },
+  "expected": {
+    "block": {
+      "vendor": "siteground",
+      "outcome": "browser-check",
+      "level": 2,
+      "certainty": "confirmed",
+      "code": null,
+      "reason": null,
+      "evidence": [
+        {
+          "from": "body",
+          "found": "<title>Robot Challenge Screen</title>"
+        },
+        {
+          "from": "body",
+          "found": "/.well-known/sgcaptcha/"
+        }
+      ]
+    },
+    "technologies": []
+  }
+}

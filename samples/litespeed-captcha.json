@@ -1,0 +1,34 @@
+{
+  "description": "LiteSpeed CAPTCHA page. It comes from public reports and was shortened. The status is 200, although the page is a block.",
+  "origin": "synthetic",
+  "date": "2026-12-31",
+  "response": {
+    "url": "https://example.com/",
+    "status": 200,
+    "headers": {
+      "content-type": "text/html"
+    },
+    "body": "<!DOCTYPE html><html><head><title>Bot Verification</title><script>var onloadCallback = function() { grecaptcha.execute(grecaptcha.render('recaptchadiv', { 'sitekey': '[REMOVED]', 'callback': onSubmit })); };</script></head><body><h3 class=\"title\">Verifying that you are not a robot...</h3><form id=\"lsrecaptcha-form\" method=\"POST\" action=\"/.lsrecap/recaptcha?\"><div id=\"recaptchadiv\" class=\"recaptcha-center\"></div></form></body></html>"
+  },
+  "expected": {
+    "block": {
+      "vendor": "litespeed",
+      "outcome": "captcha",
+      "level": 3,
+      "certainty": "likely",
+      "code": null,
+      "reason": null,
+      "evidence": [
+        {
+          "from": "body",
+          "found": "action=\"/.lsrecap/recaptcha"
+        },
+        {
+          "from": "body",
+          "found": "<div id=\"recaptchadiv\""
+        }
+      ]
+    },
+    "technologies": []
+  }
+}

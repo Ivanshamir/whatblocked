@@ -15,8 +15,10 @@ import { human } from './human.js';
 import { imperva } from './imperva.js';
 import { kasada } from './kasada.js';
 import { linkedin } from './linkedin.js';
+import { litespeed } from './litespeed.js';
 import { reddit } from './reddit.js';
 import type { VendorRules } from './rule.js';
+import { siteground } from './siteground.js';
 import { sucuri } from './sucuri.js';
 import { vercel } from './vercel.js';
 
@@ -38,7 +40,9 @@ export const allVendorRules: readonly VendorRules[] = [
   imperva,
   kasada,
   linkedin,
+  litespeed,
   reddit,
+  siteground,
   sucuri,
   vercel,
 ];

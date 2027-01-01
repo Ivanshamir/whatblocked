@@ -30,7 +30,9 @@ export type Vendor =
   | 'imperva'
   | 'kasada'
   | 'linkedin'
+  | 'litespeed'
   | 'reddit'
+  | 'siteground'
   | 'sucuri'
   | 'vercel';
 
