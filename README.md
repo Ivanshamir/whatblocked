@@ -55,7 +55,7 @@ If Imperva refused the request, `block` looks like this:
 
 If nothing shows a block, `block` is `null`.
 
-`technologies` lists the protection or CDN in front of the site, even when it did not block you:
+`technologies` lists the protection or CDN in front of the site and the CAPTCHA products that the page loads, even when nothing blocked you:
 
 ```js
 [
@@ -71,6 +71,8 @@ If nothing shows a block, `block` is `null`.
   },
 ];
 ```
+
+`category` is `CDN`, `WAF`, `Bot management`, `Hosting` or `CAPTCHA`. The CAPTCHA products are reCAPTCHA, hCaptcha, Cloudflare Turnstile, Friendly Captcha, Arkose Labs and GeeTest.
 
 ### Input
 
@@ -152,6 +154,8 @@ Akamai, Alibaba Cloud WAF, Anubis, AWS WAF, Cloudflare, DataDome, F5, Fastly, Im
 - **`block: null` does not prove that the page is good.** It means there is no evidence of a block.
 - **It sees one response.** The same site can answer the next request differently.
 - **A protection in front of a site did not always block you.** A 403 can come from the site itself. In that case `vendor` is `null`, and the protection is only listed in `technologies`.
+- **A CAPTCHA on a page is not always a block.** Many login forms have one. Then `block` is `null`, and the product is only listed in `technologies`.
+- **It sees only what is in the response.** It does not list a CAPTCHA that a script adds later, or one in the middle of a very long page.
 - **It knows the default pages.** A site can show its own page instead. Then only the status or a header can reveal the block.
 - **It does not get you past a block.** It only explains it.
 

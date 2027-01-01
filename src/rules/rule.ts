@@ -16,7 +16,7 @@ interface RuleOrigin {
   checkedOn: string;
 }
 
-/** Shows that the vendor is in front of the site. Any one signal is enough. */
+/** Shows that the site uses a product. Any one signal is enough. */
 export interface TechnologyRule extends RuleOrigin {
   name: string;
   category: string;
@@ -62,7 +62,8 @@ export type Signal =
   | HeaderSignal
   | CookieSignal
   | BodyTextSignal
-  | BodyPatternSignal;
+  | BodyPatternSignal
+  | ScriptSignal;
 
 /** Only for a status that the vendor reserves for its own blocks. */
 export interface StatusSignal {
@@ -95,4 +96,10 @@ export interface BodyPatternSignal {
   pattern: RegExp;
   /** Names the signal in the evidence, because the match may be private. */
   name: string;
+}
+
+export interface ScriptSignal {
+  from: 'body';
+  /** Part of the address of a script. Start with "//" to match a whole host. */
+  script: string;
 }

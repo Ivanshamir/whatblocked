@@ -83,6 +83,7 @@ test('gives empty values when everything is missing', () => {
     headers: new Map(),
     cookieNames: new Set(),
     body: '',
+    scriptAddresses: [],
   };
 
   assert.deepEqual(normalizeResponse({}), empty);
@@ -104,7 +105,28 @@ test('ignores values of the wrong type', () => {
     headers: new Map([['via', ['proxy']]]),
     cookieNames: new Set(),
     body: '',
+    scriptAddresses: [],
   });
+});
+
+test('reads script addresses in every way that HTML allows', () => {
+  const body = `
+    <script src="https://example.com/double.js"></script>
+    <script async src='/single.js'></script>
+    <SCRIPT SRC=//example.com/unquoted.js></SCRIPT>
+    <script
+      defer
+      src="next-line.js"
+    ></script>
+    <script>const src = "inline.js";</script>
+    <script data-src="later.js"></script>`;
+
+  assert.deepEqual(normalizeResponse({ body }).scriptAddresses, [
+    'https://example.com/double.js',
+    '/single.js',
+    '//example.com/unquoted.js',
+    'next-line.js',
+  ]);
 });
 
 test('keeps only the start and the end of a large body', () => {

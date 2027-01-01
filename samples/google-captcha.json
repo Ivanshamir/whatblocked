@@ -29,6 +29,18 @@
         }
       ]
     },
-    "technologies": []
+    "technologies": [
+      {
+        "name": "reCAPTCHA",
+        "category": "CAPTCHA",
+        "version": null,
+        "evidence": [
+          {
+            "from": "body",
+            "found": "//www.google.com/recaptcha/"
+          }
+        ]
+      }
+    ]
   }
 }

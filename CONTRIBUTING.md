@@ -54,6 +54,8 @@ If you cannot get a real page, write a small one yourself and set `origin` to `s
 2. If the rule reads a new header, add the header to `HEADER_CLEANERS` in `scripts/clean-sample.ts`. The script drops every header it does not know.
 3. Add at least one sample for each rule. The tests fail without it.
 
+For a CAPTCHA product, add the rule to `src/rules/captcha-products.ts` and its documented script tag to `test/captcha-products.test.ts` instead.
+
 A good rule follows these points:
 
 - **It matches structure, not normal text.** Use element IDs, script addresses or documented headers. An article that quotes a block message is not a block.

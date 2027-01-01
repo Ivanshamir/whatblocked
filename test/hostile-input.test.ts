@@ -34,6 +34,8 @@ const hostilePages = {
   'Cloudflare Markdown error': `---\ncloudflare_error: true${fillOneMegabyte('\nerror_code: 1')}`,
   'Imperva block': `<iframe id="main-iframe"${fillOneMegabyte('src="/_Incapsula_Resource?&edet=')}`,
   'Fastly challenge': fillOneMegabyte('<title>Client Challenge</title'),
+  'script tag without an address': fillOneMegabyte('<script '),
+  'script tag with an address': fillOneMegabyte('<script src=x '),
   'open bracket': fillOneMegabyte('<'),
 };
 
