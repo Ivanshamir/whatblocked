@@ -3,7 +3,7 @@ import type { BlockReason, Certainty, Outcome, Vendor } from '../types.js';
 /** Everything we know about one vendor. Each vendor has its own file. */
 export interface VendorRules {
   vendor: Vendor;
-  /** Left out for a single site, which is not a product that others can use. */
+  /** Left out for a single site, and when we only know the block page. */
   technology?: TechnologyRule;
   signalRules: readonly SignalRule[];
   codeRules: readonly CodeRule[];

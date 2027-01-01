@@ -133,7 +133,10 @@ The level is our own scale for this one response. It is not a score from the ven
 | Imperva            | A code that Imperva does not document                                                        | `likely`    |
 | Kasada             | Challenge page                                                                               | `likely`    |
 | LinkedIn           | Status 999 with the `x-li-pop` header, and its login wall script                             | `likely`    |
+| LiteSpeed          | CAPTCHA page                                                                                 | `likely`    |
 | Reddit             | "Blocked by network security" page, and "whoa there, pardner!" pages: refusal and rate limit | `likely`    |
+| SiteGround         | Browser check, from the body                                                                 | `confirmed` |
+| SiteGround         | Browser check, from the `sg-captcha` header                                                  | `likely`    |
 | Sucuri             | Block IDs `BLACK02`, `CUST01`, `GEO01`, `GEO02`, `IPB17`, `PAR010` and `PBI009`              | `confirmed` |
 | Sucuri             | Any other block ID, the `x-sucuri-block` header and the browser check                        | `likely`    |
 | Tencent EdgeOne    | Status 566 and 567, with the `eo-log-uuid` header                                            | `confirmed` |
@@ -142,7 +145,7 @@ The level is our own scale for this one response. It is not a score from the ven
 | Any other          | Status 429                                                                                   | `likely`    |
 | Any other          | Status 403                                                                                   | `possible`  |
 
-Akamai, Alibaba Cloud WAF, Anubis, AWS WAF, Cloudflare, DataDome, F5, Fastly, Imperva, Reddit, Sucuri and Vercel were tested with real block responses. The rules for the other eight vendors come from vendor documentation and public reports, and so do these: the Alibaba Cloud WAF block page and CAPTCHA page, the AWS WAF CAPTCHA, the DataDome ban page and Device Check, the Reddit "whoa there, pardner!" pages, the Sucuri block page and the Vercel refusal. [Real samples are welcome](CONTRIBUTING.md).
+Akamai, Alibaba Cloud WAF, Anubis, AWS WAF, Cloudflare, DataDome, F5, Fastly, Imperva, Reddit, SiteGround, Sucuri and Vercel were tested with real block responses. The rules for the other nine vendors come from vendor documentation and public reports, and so do these: the Alibaba Cloud WAF block page and CAPTCHA page, the AWS WAF CAPTCHA, the DataDome ban page and Device Check, the Reddit "whoa there, pardner!" pages, the Sucuri block page and the Vercel refusal. [Real samples are welcome](CONTRIBUTING.md).
 
 ## What it cannot tell you
 

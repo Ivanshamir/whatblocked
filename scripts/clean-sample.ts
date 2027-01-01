@@ -27,6 +27,7 @@ const HEADER_CLEANERS = new Map<string, HeaderCleaner>([
   ['server', cleanText],
   ['cf-mitigated', cleanText],
   ['x-amzn-waf-action', cleanText],
+  ['sg-captcha', cleanText],
   ['x-datadome', cleanText],
   ['x-sucuri-block', cleanText],
   ['x-vercel-mitigated', cleanText],

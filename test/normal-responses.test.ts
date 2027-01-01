@@ -145,6 +145,23 @@ const normalResponses: NormalResponse[] = [
     technology: 'DDoS-Guard',
   },
   {
+    name: 'an article about the SiteGround browser check',
+    response: {
+      status: 200,
+      body: '<title>Robot Challenge Screen: what is it?</title><p>Visitors are sent to /.well-known/sgcaptcha/ first.</p>',
+    },
+    technology: undefined,
+  },
+  {
+    name: 'a page with its own CAPTCHA on a LiteSpeed server',
+    response: {
+      status: 200,
+      headers: { server: 'LiteSpeed' },
+      body: '<title>Contact us</title><form method="POST" action="/contact"><div id="recaptchadiv"></div></form>',
+    },
+    technology: undefined,
+  },
+  {
     name: 'a page behind Sucuri',
     response: { status: 200, headers: { 'x-sucuri-id': 'example' } },
     technology: 'Sucuri',
