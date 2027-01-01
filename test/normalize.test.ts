@@ -84,6 +84,7 @@ test('gives empty values when everything is missing', () => {
     cookieNames: new Set(),
     body: '',
     scriptAddresses: [],
+    generators: [],
   };
 
   assert.deepEqual(normalizeResponse({}), empty);
@@ -106,6 +107,7 @@ test('ignores values of the wrong type', () => {
     cookieNames: new Set(),
     body: '',
     scriptAddresses: [],
+    generators: [],
   });
 });
 
@@ -126,6 +128,21 @@ test('reads script addresses in every way that HTML allows', () => {
     '/single.js',
     '//example.com/unquoted.js',
     'next-line.js',
+  ]);
+});
+
+test('reads every generator tag', () => {
+  const body = `
+    <meta name="generator" content="First 1.0" />
+    <META NAME='Generator' CONTENT='Second 2.0'>
+    <meta name=generator content="Third">
+    <meta name="generator" content="">
+    <meta name="description" content="Fourth">`;
+
+  assert.deepEqual(normalizeResponse({ body }).generators, [
+    'First 1.0',
+    'Second 2.0',
+    'Third',
   ]);
 });
 

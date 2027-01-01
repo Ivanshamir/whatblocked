@@ -63,7 +63,8 @@ export type Signal =
   | CookieSignal
   | BodyTextSignal
   | BodyPatternSignal
-  | ScriptSignal;
+  | ScriptSignal
+  | GeneratorSignal;
 
 /** Only for a status that the vendor reserves for its own blocks. */
 export interface StatusSignal {
@@ -102,4 +103,10 @@ export interface ScriptSignal {
   from: 'body';
   /** Part of the address of a script. Start with "//" to match a whole host. */
   script: string;
+}
+
+export interface GeneratorSignal {
+  from: 'body';
+  /** How the generator tag begins. A version can follow. */
+  generator: string;
 }

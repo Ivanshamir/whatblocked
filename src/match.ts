@@ -30,7 +30,34 @@ export function matchTechnology(
   const evidence = findEvidence(rule.signals, response);
   if (evidence.length === 0) return null;
 
-  return { name: rule.name, category: rule.category, version: null, evidence };
+  return {
+    name: rule.name,
+    category: rule.category,
+    version: readVersion(rule.signals, response.generators),
+    evidence,
+  };
+}
+
+// The version has to follow the name directly. In "WordPress Example Plugin 3.3"
+// it belongs to the plugin.
+export const VERSION_AFTER_NAME = /^ (?:- Version )?(\d[\w.-]{0,30})/;
+
+function readVersion(
+  signals: readonly Signal[],
+  generators: readonly string[],
+): string | null {
+  for (const signal of signals) {
+    if (!('generator' in signal)) continue;
+
+    for (const generator of generators) {
+      if (!generator.startsWith(signal.generator)) continue;
+
+      const afterName = generator.slice(signal.generator.length);
+      const version = VERSION_AFTER_NAME.exec(afterName)?.[1];
+      if (version) return version;
+    }
+  }
+  return null;
 }
 
 function matchSignalRule(
@@ -114,6 +141,13 @@ function matchSignal(
       address.includes(signal.script),
     )
       ? { from: 'body', found: signal.script }
+      : null;
+  }
+  if ('generator' in signal) {
+    return response.generators.some((generator) =>
+      generator.startsWith(signal.generator),
+    )
+      ? { from: 'body', found: `generator=${signal.generator}` }
       : null;
   }
   return response.body.includes(signal.text)

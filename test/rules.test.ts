@@ -2,8 +2,12 @@ import assert from 'node:assert/strict';
 import { readdir, readFile } from 'node:fs/promises';
 import { test } from 'node:test';
 import { check } from 'recheck';
-import { matchBlockRules } from '../dist/match.js';
-import { normalizeResponse, SCRIPT_ADDRESS } from '../dist/normalize.js';
+import { matchBlockRules, VERSION_AFTER_NAME } from '../dist/match.js';
+import {
+  GENERATOR,
+  normalizeResponse,
+  SCRIPT_ADDRESS,
+} from '../dist/normalize.js';
 import { allVendorRules } from '../dist/rules/index.js';
 
 const samplesFolder = new URL('../samples/', import.meta.url);
@@ -47,7 +51,12 @@ const rulePatterns = allVendorRules.flatMap(({ signalRules, codeRules }) => [
 // then answers "unknown", which looks like an unsafe pattern.
 const RECHECK_TIMEOUT_MS = 60_000;
 
-for (const pattern of [SCRIPT_ADDRESS, ...rulePatterns]) {
+for (const pattern of [
+  SCRIPT_ADDRESS,
+  GENERATOR,
+  VERSION_AFTER_NAME,
+  ...rulePatterns,
+]) {
   test(`${pattern} cannot be slowed down by a hostile page`, async () => {
     const { status } = await check(pattern.source, pattern.flags, {
       timeout: RECHECK_TIMEOUT_MS,

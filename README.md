@@ -55,7 +55,7 @@ If Imperva refused the request, `block` looks like this:
 
 If nothing shows a block, `block` is `null`.
 
-`technologies` lists the protection or CDN in front of the site and the CAPTCHA products that the page loads, even when nothing blocked you:
+`technologies` lists the protection or CDN in front of the site, the CAPTCHA products that the page loads and the system that the site is built with, even when nothing blocked you:
 
 ```js
 [
@@ -72,7 +72,17 @@ If nothing shows a block, `block` is `null`.
 ];
 ```
 
-`category` is `CDN`, `WAF`, `Bot management`, `Hosting` or `CAPTCHA`. The CAPTCHA products are reCAPTCHA, hCaptcha, Cloudflare Turnstile, Friendly Captcha, Arkose Labs and GeeTest.
+`category` tells you what kind of technology it is:
+
+| Category                                  | What it lists                                                                        |
+| ----------------------------------------- | ------------------------------------------------------------------------------------ |
+| `CDN`, `WAF`, `Bot management`, `Hosting` | The protection or CDN in front of the site                                           |
+| `CAPTCHA`                                 | reCAPTCHA, hCaptcha, Cloudflare Turnstile, Friendly Captcha, Arkose Labs and GeeTest |
+| `CMS`                                     | WordPress, Drupal and Joomla                                                         |
+| `E-commerce`                              | Shopify and WooCommerce                                                              |
+| `Website builder`                         | Wix and Squarespace                                                                  |
+
+`version` is `null` unless the page names it, as many WordPress sites do.
 
 ### Input
 
@@ -155,7 +165,7 @@ Akamai, Alibaba Cloud WAF, Anubis, AWS WAF, Cloudflare, DataDome, F5, Fastly, Im
 - **It sees one response.** The same site can answer the next request differently.
 - **A protection in front of a site did not always block you.** A 403 can come from the site itself. In that case `vendor` is `null`, and the protection is only listed in `technologies`.
 - **A CAPTCHA on a page is not always a block.** Many login forms have one. Then `block` is `null`, and the product is only listed in `technologies`.
-- **It sees only what is in the response.** It does not list a CAPTCHA that a script adds later, or one in the middle of a very long page.
+- **It sees only what is in the response.** It does not list a CAPTCHA that a script adds later, or one in the middle of a very long page. A site can also hide the system it is built with, and a block page usually does not show it.
 - **It knows the default pages.** A site can show its own page instead. Then only the status or a header can reveal the block.
 - **It does not get you past a block.** It only explains it.
 
@@ -206,7 +216,7 @@ The kind of block decides what you can do next. These are real pages, tested wit
 
 Use `whatblocked` to decide what to do next, for example to slow down or to ask for access. `is-antibot` knows more vendors, CAPTCHA widgets and single sites, and it can name some vendors when a request gets no response. Use it if you need those.
 
-Wappalyzer tells you what a site is built with, not why a request failed. The original project went private in 2023. [Its open-source continuation](https://github.com/enthec/webappanalyzer) uses the GPL-3.0 licence, while `whatblocked` uses MIT.
+Wappalyzer tells you much more about what a site is built with, but not why a request failed. The original project went private in 2023. [Its open-source continuation](https://github.com/enthec/webappanalyzer) uses the GPL-3.0 licence, while `whatblocked` uses MIT.
 
 ## Privacy
 

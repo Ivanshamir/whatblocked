@@ -36,6 +36,10 @@ const hostilePages = {
   'Fastly challenge': fillOneMegabyte('<title>Client Challenge</title'),
   'script tag without an address': fillOneMegabyte('<script '),
   'script tag with an address': fillOneMegabyte('<script src=x '),
+  'generator tag without content': fillOneMegabyte('<meta name="generator" '),
+  'generator tag with content': fillOneMegabyte(
+    '<meta name="generator" content="WordPress ',
+  ),
   'open bracket': fillOneMegabyte('<'),
 };
 
