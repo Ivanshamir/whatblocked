@@ -109,6 +109,13 @@ function matchSignal(
       ? { from: 'body', found: signal.name }
       : null;
   }
+  if ('script' in signal) {
+    return response.scriptAddresses.some((address) =>
+      address.includes(signal.script),
+    )
+      ? { from: 'body', found: signal.script }
+      : null;
+  }
   return response.body.includes(signal.text)
     ? { from: 'body', found: signal.text }
     : null;

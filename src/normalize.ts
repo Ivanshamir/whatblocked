@@ -15,10 +15,13 @@ export interface NormalizedResponse {
   headers: ReadonlyMap<string, readonly string[]>;
   cookieNames: ReadonlySet<string>;
   body: string;
+  scriptAddresses: readonly string[];
 }
 
 export function normalizeResponse(response: ResponseInput): NormalizedResponse {
-  const { status, body } = response;
+  const { status } = response;
+  const body =
+    typeof response.body === 'string' ? shortenBody(response.body) : '';
   const headers = collectHeaders(response.headers);
   const cookieNames = readCookieNames(headers.get('set-cookie') ?? []);
   // Cookie values can be session secrets, so rules only ever see the names.
@@ -28,13 +31,26 @@ export function normalizeResponse(response: ResponseInput): NormalizedResponse {
     status: typeof status === 'number' ? status : null,
     headers,
     cookieNames,
-    body: typeof body === 'string' ? shortenBody(body) : '',
+    body,
+    scriptAddresses: readScriptAddresses(body),
   };
 }
 
 function shortenBody(body: string): string {
   if (body.length <= BODY_START_LENGTH + BODY_END_LENGTH) return body;
   return `${body.slice(0, BODY_START_LENGTH)}\n${body.slice(-BODY_END_LENGTH)}`;
+}
+
+// Scripts are read from their tags, so an article that shows a script address
+// does not count. The limits keep a hostile page cheap to check.
+export const SCRIPT_ADDRESS =
+  /<script[^<>]{0,500}?\ssrc=["']?([^"'\s<>]{1,500})/gi;
+
+function readScriptAddresses(body: string): string[] {
+  return Array.from(
+    body.matchAll(SCRIPT_ADDRESS),
+    ([, address = '']) => address,
+  );
 }
 
 function collectHeaders(

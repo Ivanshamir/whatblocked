@@ -3,7 +3,7 @@ import { readdir, readFile } from 'node:fs/promises';
 import { test } from 'node:test';
 import { check } from 'recheck';
 import { matchBlockRules } from '../dist/match.js';
-import { normalizeResponse } from '../dist/normalize.js';
+import { normalizeResponse, SCRIPT_ADDRESS } from '../dist/normalize.js';
 import { allVendorRules } from '../dist/rules/index.js';
 
 const samplesFolder = new URL('../samples/', import.meta.url);
@@ -34,7 +34,7 @@ test('every rule has a sample, and no rule matches a sample of another vendor', 
   assert.deepEqual([...matchedRuleIds].sort(), ruleIds.sort());
 });
 
-const patterns = allVendorRules.flatMap(({ signalRules, codeRules }) => [
+const rulePatterns = allVendorRules.flatMap(({ signalRules, codeRules }) => [
   ...signalRules.flatMap((rule) =>
     rule.signals.flatMap((signal) =>
       'pattern' in signal ? [signal.pattern] : [],
@@ -47,7 +47,7 @@ const patterns = allVendorRules.flatMap(({ signalRules, codeRules }) => [
 // then answers "unknown", which looks like an unsafe pattern.
 const RECHECK_TIMEOUT_MS = 60_000;
 
-for (const pattern of patterns) {
+for (const pattern of [SCRIPT_ADDRESS, ...rulePatterns]) {
   test(`${pattern} cannot be slowed down by a hostile page`, async () => {
     const { status } = await check(pattern.source, pattern.flags, {
       timeout: RECHECK_TIMEOUT_MS,

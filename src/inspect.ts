@@ -1,7 +1,7 @@
 import { createBlock, strongestBlock } from './block.js';
 import { matchBlockRules, matchTechnology } from './match.js';
 import { type NormalizedResponse, normalizeResponse } from './normalize.js';
-import { allVendorRules } from './rules/index.js';
+import { allTechnologyRules, allVendorRules } from './rules/index.js';
 import type {
   Block,
   Evidence,
@@ -53,8 +53,7 @@ function blockFromStatus(status: number | null): Block | null {
 }
 
 function findTechnologies(response: NormalizedResponse): Technology[] {
-  return allVendorRules
-    .flatMap(({ technology }) => technology ?? [])
+  return allTechnologyRules
     .map((rule) => matchTechnology(rule, response))
     .filter((technology) => technology !== null);
 }
